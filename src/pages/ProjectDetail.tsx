@@ -1,17 +1,21 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import CaseStudy from "@/components/CaseStudy";
 import TechTags from "@/components/TechTags";
-import { orderedProjects } from "@/data/projects";
+import { detailedProjects, projects } from "@/data/projects";
 import NotFound from "@/pages/NotFound";
 
 const ProjectDetail = () => {
   const { id } = useParams();
-  const index = orderedProjects.findIndex((p) => p.id === Number(id));
+  const index = detailedProjects.findIndex((p) => p.id === Number(id));
 
-  if (index === -1) return <NotFound title="Project not found" />;
+  if (index === -1) {
+    const exists = projects.some((p) => p.id === Number(id));
+    return exists ? <Navigate to="/projects" replace /> : <NotFound title="Project not found" />;
+  }
 
-  const { title, category, description, techStack, link, details } = orderedProjects[index];
-  const next = orderedProjects[(index + 1) % orderedProjects.length];
+  const { title, category, description, techStack, link, details } = detailedProjects[index];
+  const next = detailedProjects[(index + 1) % detailedProjects.length];
 
   return (
     <article className="shell pt-8 pb-20 md:pt-14 md:pb-28">
@@ -48,6 +52,8 @@ const ProjectDetail = () => {
           </a>
         )}
       </div>
+
+      {details.caseStudies?.map((study) => <CaseStudy key={study.title} {...study} />)}
 
       <Link to={`/projects/${next.id}`} className="group mt-20 block border-t pt-7">
         <span className="label text-neutral-600 dark:text-neutral-400">Next project</span>

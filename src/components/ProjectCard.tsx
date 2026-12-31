@@ -1,22 +1,35 @@
 import { Link } from "react-router-dom";
-import type { Project } from "@/data/projects";
+import { ArrowUpRight } from "lucide-react";
+import { hasDetailPage, type Project } from "@/data/projects";
 
-type ProjectCardProps = Pick<Project, "id" | "title" | "description" | "image">;
+const ProjectCard = (project: Project) => {
+  const { id, title, description, image, link, details } = project;
+  const detailPage = hasDetailPage(project);
+  const external = !detailPage && link;
 
-const ProjectCard = ({ id, title, description, image }: ProjectCardProps) => (
-  <Link to={`/projects/${id}`} className="group block">
-    <img
-      src={image}
-      alt=""
-      width={1413}
-      height={764}
-      loading="lazy"
-      decoding="async"
-      className="aspect-[1413/764] w-full rounded-lg border object-cover"
-    />
-    <h3 className="mt-4 text-xl font-semibold decoration-brand decoration-2 underline-offset-4 group-hover:underline">{title}</h3>
-    <p className="mt-1 line-clamp-3 leading-relaxed text-neutral-600 dark:text-neutral-400">{description}</p>
-  </Link>
-);
+  const content = (
+    <>
+      <img
+        src={image}
+        alt=""
+        width={1413}
+        height={764}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[1413/764] w-full rounded-lg border object-cover"
+      />
+      <h3 className="mt-4 text-xl font-semibold">
+        <span className="decoration-brand decoration-2 underline-offset-4 group-hover:underline">{title}</span>
+        {external && <ArrowUpRight className="ml-1 inline size-4" aria-label="(opens in a new tab)" />}
+      </h3>
+      <p className="mt-1 line-clamp-3 leading-relaxed text-neutral-600 dark:text-neutral-400">{description}</p>
+      {details.caseStudies && <p className="label mt-3 text-brand">Case study</p>}
+    </>
+  );
+
+  if (detailPage) return <Link to={`/projects/${id}`} className="group block">{content}</Link>;
+  if (external) return <a href={link} target="_blank" rel="noopener noreferrer" className="group block">{content}</a>;
+  return <div>{content}</div>;
+};
 
 export default ProjectCard;

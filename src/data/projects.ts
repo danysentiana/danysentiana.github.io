@@ -16,6 +16,13 @@ import bukuBantuImage from "@/assets/projects/buku-bantu.webp";
 
 const categories = ["Payments & Finance", "HR", "Operations", "Websites"] as const;
 
+export interface CaseStudy {
+  title: string;
+  sections: { label: string; text: string }[];
+  /** Simplified code, shown side by side. */
+  comparison?: { label: string; code: string }[];
+}
+
 export interface Project {
   id: number;
   title: string;
@@ -27,6 +34,7 @@ export interface Project {
   details: {
     images: string[];
     description?: string;
+    caseStudies?: CaseStudy[];
   };
 }
 
@@ -41,7 +49,34 @@ const projects: Project[] = [
     image: itPortalImage,
     details: {
       images: [itPortalImage],
-      description: "A Node.js/Express admin portal for an internal IT team to monitor a fleet of hosted services (HTTP/port reachability checks polled every 60s) and control them remotely over SSH (pm2 or raw port-based processes). Beyond the dashboard, it ships a Telegram bot as a second control surface — service status, start/stop/restart, ping/telnet diagnostics — plus down/up alerting, a DB-backed activity log, network diagnostic tools, and PDF/analytics reporting.",
+      description: "A Node.js/Express admin portal for an internal IT team to monitor hosted services (HTTP/port reachability checks polled every 60s) and control them remotely over SSH (pm2 or raw port-based processes). Beyond the dashboard, it ships a Telegram bot as a second control surface — service status, start/stop/restart, ping/telnet diagnostics — plus down/up alerting, a DB-backed activity log, network diagnostic tools, and PDF/analytics reporting.",
+      caseStudies: [
+        {
+          title: "Knowing when a service goes down",
+          sections: [
+            {
+              label: "Need",
+              text: "The IT team needed one place to see which services were running and which were down.",
+            },
+            {
+              label: "My part",
+              text: "I developed the web portal and its Telegram bot.",
+            },
+            {
+              label: "Why Telegram",
+              text: "Alerts reach the team in a chat instead of waiting for someone to open the dashboard. The same bot can list the registered services and start or restart them, so a response doesn't need the web portal.",
+            },
+            {
+              label: "Access",
+              text: "The portal can restart live services, so it is only reachable internally. It takes both VPN access, set up by the infrastructure team, and a login.",
+            },
+            {
+              label: "Today",
+              text: "It monitors 4 services, and more are being registered.",
+            },
+          ],
+        },
+      ],
     },
   },
   {
@@ -51,7 +86,6 @@ const projects: Project[] = [
     description: "A company profile website, built to showcase services, contact info, and key company details.",
     techStack: ["Node.js", "Express", "Bootstrap", "MySQL"],
     image: rakitWeb,
-    link: "http://www.rakitaja.com/",
     details: {
       images: [rakitWeb],
     },
@@ -65,7 +99,65 @@ const projects: Project[] = [
     image: bayarajaImage,
     details: {
       images: [bayarajaImage],
-      description: "BayarAja Web Admin is an internal back-office system for a telecom top-up (pulsa/PPOB) distribution business. It tracks inventory and stock allocation across outlets and clusters, manages deposit/saldo (balance) transactions, runs multi-step approval workflows for stock and payment reconciliation, and exports operational reports to Excel/PDF. I fixed application logic and SQL queries behind a recurring month-end issue that generated hundreds of duplicate records.",
+      description: "BayarAja Web Admin is an internal back-office system for a telecom top-up (pulsa/PPOB) distribution business. It tracks inventory and stock allocation across outlets and clusters, manages deposit/saldo (balance) transactions, runs multi-step approval workflows for stock and payment reconciliation, and exports operational reports to Excel/PDF.",
+      caseStudies: [
+        {
+          title: "Hundreds of duplicates at every month-end",
+          sections: [
+            {
+              label: "Problem",
+              text: "When I joined, a recurring month-end issue was creating hundreds of duplicate records. Several developers, including me, had to deal with the fallout.",
+            },
+            {
+              label: "Cause",
+              text: "The first explanation was that the databases were hosted separately. I traced the code and found two gaps. One action inserted rows into several tables without a transaction, so an error partway through could leave some rows behind. And nothing stopped the same data from being saved twice, for example after a repeated click or a dropped connection.",
+            },
+            {
+              label: "Fix",
+              text: "I grouped the related inserts into one transaction, so either all of them are saved or none are, and enforced uniqueness so the same record can't be stored twice. I also reworked the application logic and SQL queries around it.",
+            },
+            {
+              label: "Result",
+              text: "The duplicates have not come back since the fix.",
+            },
+          ],
+          comparison: [
+            {
+              label: "Before",
+              code: "INSERT INTO table_a ...; -- saved\nINSERT INTO table_b ...; -- fails\n\n-- submitted again\nINSERT INTO table_a ...; -- saved twice",
+            },
+            {
+              label: "After",
+              code: "START TRANSACTION;\nINSERT INTO table_a ...;\nINSERT INTO table_b ...; -- fails\nROLLBACK; -- nothing is saved\n-- submitted again: saved once",
+            },
+          ],
+        },
+        {
+          title: "Pages that took the service down",
+          sections: [
+            {
+              label: "Problem",
+              text: "The service often ran out of memory and went down. Some pages took a very long time to load, even for one user.",
+            },
+            {
+              label: "Cause",
+              text: "Several pages loaded their data without a limit. A single request could pull hundreds of thousands of rows into memory, sometimes 1 to 2 million, and a few people opening those pages at once would multiply that.",
+            },
+            {
+              label: "Fix",
+              text: "I added pagination, so each request only loads one page of rows. As a safety net, I also set PM2 to restart the service when its memory use gets close to the limit.",
+            },
+            {
+              label: "Result",
+              text: "The service has not gone down from running out of memory since.",
+            },
+          ],
+          comparison: [
+            { label: "Before", code: "SELECT * FROM table_a;\n-- up to 2 million rows per request" },
+            { label: "After", code: "SELECT * FROM table_a\nORDER BY id LIMIT ? OFFSET ?;\n-- one page per request" },
+          ],
+        },
+      ],
     },
   },
   {
@@ -156,7 +248,6 @@ const projects: Project[] = [
     description: "An online design learning platform, certification, and publishing features for aspiring designers.",
     techStack: ["Laravel", "JavaScript", "Bootstrap"],
     image: bisaDesignImage,
-    link: "https://bisa.design/",
     details: {
       images: [bisaDesignImage],
     },
@@ -222,7 +313,10 @@ const projectGroups = categories.map((category) => ({
   ),
 }));
 
-// Same order as the Projects page, for the "next project" link.
-const orderedProjects = projectGroups.flatMap((group) => group.items);
+/** Projects with only a one-line description have no detail page. */
+const hasDetailPage = ({ details }: Project) => Boolean(details.description || details.caseStudies);
 
-export { projects, featuredProjects, projectGroups, orderedProjects };
+// Same order as the Projects page, for the "next project" link.
+const detailedProjects = projectGroups.flatMap((group) => group.items).filter(hasDetailPage);
+
+export { projects, featuredProjects, projectGroups, detailedProjects, hasDetailPage };
