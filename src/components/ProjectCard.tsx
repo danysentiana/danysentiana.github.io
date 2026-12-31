@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { hasDetailPage, type Project } from "@/data/projects";
+import { localizeProject } from "@/data/projects.id";
 import { projectSrcSet } from "@/lib/projectImage";
+import { useLanguage } from "@/hooks/useLanguage";
 
 type ProjectCardProps = Project & {
   /** Width of the image in the layout, for the img `sizes` attribute. */
@@ -9,7 +11,8 @@ type ProjectCardProps = Project & {
 };
 
 const ProjectCard = ({ imageSizes, ...project }: ProjectCardProps) => {
-  const { id, title, description, image, link, details } = project;
+  const { language, t } = useLanguage();
+  const { id, title, description, image, link, details } = localizeProject(project, language);
   const detailPage = hasDetailPage(project);
   const external = !detailPage && link;
 
@@ -28,10 +31,10 @@ const ProjectCard = ({ imageSizes, ...project }: ProjectCardProps) => {
       />
       <h3 className="mt-4 text-xl font-semibold">
         <span className="decoration-brand decoration-2 underline-offset-4 group-hover:underline">{title}</span>
-        {external && <ArrowUpRight className="ml-1 inline size-4" aria-label="(opens in a new tab)" />}
+        {external && <ArrowUpRight className="ml-1 inline size-4" aria-label={t.newTab} />}
       </h3>
       <p className="mt-1 line-clamp-3 leading-relaxed text-neutral-600 dark:text-neutral-400">{description}</p>
-      {details.caseStudies && <p className="label mt-3 text-brand">Case study</p>}
+      {details.caseStudies && <p className="label mt-3 text-brand">{t.caseStudy}</p>}
     </>
   );
 

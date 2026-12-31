@@ -6,7 +6,7 @@ export type JourneyItem = {
 };
 
 // Same order and wording as the CV. Keep in sync with public/files/CV_DANY_SENTIANA.pdf.
-export const journeyData: JourneyItem[] = [
+const en: JourneyItem[] = [
     {
         organization: "Kisel Group",
         role: "Full-stack Web Developer",
@@ -49,3 +49,49 @@ export const journeyData: JourneyItem[] = [
         points: ["GPA 3.87/4.00."],
     },
 ];
+
+const id: JourneyItem[] = [
+    {
+        organization: "Kisel Group",
+        role: "Full-stack Web Developer",
+        date: "Jul 2024 – Sekarang",
+        points: [
+            "Memperbaiki logika aplikasi dan query SQL di platform pembayaran BayarAja, sehingga masalah akhir bulan yang menghasilkan ratusan data ganda tidak terjadi lagi.",
+            "Mencegah crash saat banyak laporan diminta bersamaan dengan membatasi jumlah baris yang diambil setiap request dari data berisi jutaan baris.",
+            "Mengelola rilis dan memantau aplikasi Node.js di server yang dikelola sendiri.",
+        ],
+    },
+    {
+        organization: "Freelance",
+        role: "Full-stack Developer",
+        date: "Jun 2026 – Sekarang",
+        points: [
+            "Membangun aplikasi web, termasuk Teras Rimba, dengan Next.js, TypeScript, Prisma, dan PostgreSQL.",
+            "Mengelola deployment VPS dengan Docker dan Coolify, serta mengatur Cloudflare untuk situs klien.",
+        ],
+    },
+    {
+        organization: "PT Lawencon International",
+        role: "Full-stack Developer Trainee",
+        date: "Mar 2024 – Mei 2024",
+        points: [
+            "Menyelesaikan pelatihan praktik Java, pemrograman berorientasi objek, PostgreSQL, dan dasar Spring setelah lulus tes coding.",
+        ],
+    },
+    {
+        organization: "PT Bisa Artifisial Indonesia",
+        role: "Web Developer Intern",
+        date: "Feb 2022 – Jul 2022",
+        points: [
+            "Mengembangkan aplikasi yang sudah berjalan dengan Laravel, Bootstrap, dan JavaScript. Menerapkan desain UI, menghubungkan API back end, dan memperbaiki masalah yang ditemukan saat pengujian.",
+        ],
+    },
+    {
+        organization: "Universitas Pembangunan Nasional Veteran Jakarta",
+        role: "Sarjana Sistem Informasi",
+        date: "Agu 2018 – Jan 2023",
+        points: ["IPK 3,87/4,00."],
+    },
+];
+
+export const journeyData = { en, id };

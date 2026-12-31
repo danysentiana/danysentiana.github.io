@@ -38,4 +38,4 @@ export const techGroups = [
   { label: "Front end", items: ["React", "Next.js", "EJS", "jQuery", "Bootstrap", "Tailwind CSS"] },
   { label: "Data", items: ["MySQL", "PostgreSQL", "Prisma"] },
   { label: "Tools", items: ["Git", "Docker", "PM2", "Coolify", "Cloudflare", "SSH", "Claude Code", "GLM"] },
-];
+] as const;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
+import { useLanguage } from "@/hooks/useLanguage";
 
 /** Smaller movements are ignored so the button doesn't flicker. */
 const MIN_MOVE = 6;
@@ -8,6 +9,7 @@ const FOOTER_ZONE = 160;
 
 /** Appears when scrolling up, once the page is more than a screen down. */
 const BackToTop = () => {
+  const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ const BackToTop = () => {
   return (
     <button
       type="button"
-      aria-label="Back to top"
+      aria-label={t.backToTop}
       onClick={() => window.scrollTo({ top: 0 })}
       className={`fixed right-5 bottom-5 z-40 grid size-11 place-items-center rounded-lg border bg-neutral-100 transition-[opacity,translate,visibility,color] duration-200 ease-out hover:text-brand active:text-brand md:right-8 md:bottom-8 dark:bg-neutral-900 ${
         visible ? "" : "invisible translate-y-2 opacity-0"

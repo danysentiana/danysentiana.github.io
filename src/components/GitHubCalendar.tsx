@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "@/context/ThemeContext";
+import { useLanguage } from "@/hooks/useLanguage";
 
 interface ContributionDay {
     date: string;
@@ -7,14 +8,12 @@ interface ContributionDay {
     level: number; // 0-4
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const DAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""]; // weeks start on Sunday
-
 const DARK_COLORS = ["#262626", "#5c2609", "#9c3c06", "#d94f02", "#ff5c00"];
 const LIGHT_COLORS = ["#e5e5e5", "#fdc9a5", "#f79256", "#e2611c", "#c2410c"];
 
 const GitHubCalendar = ({ username }: { username: string }) => {
     const { theme } = useTheme();
+    const t = useLanguage().t.calendar;
     const [isDark, setIsDark] = useState(false);
     const [contributions, setContributions] = useState<Map<string, ContributionDay>>(new Map());
     const [loading, setLoading] = useState(true);
@@ -96,7 +95,7 @@ const GitHubCalendar = ({ username }: { username: string }) => {
         grid.forEach((week, i) => {
             const m = new Date(week[0].date + "T00:00:00").getMonth();
             if (m !== last) {
-                labels.push({ month: MONTHS[m], index: i });
+                labels.push({ month: t.months[m], index: i });
                 last = m;
             }
         });
@@ -111,7 +110,7 @@ const GitHubCalendar = ({ username }: { username: string }) => {
     };
 
     const formatDate = (dateStr: string) =>
-        new Date(dateStr + "T00:00:00").toLocaleDateString("en-US", {
+        new Date(dateStr + "T00:00:00").toLocaleDateString(t.locale, {
             weekday: "short",
             month: "short",
             day: "numeric",
@@ -121,10 +120,7 @@ const GitHubCalendar = ({ username }: { username: string }) => {
     const handleMouseEnter = (day: ContributionDay, e: React.MouseEvent) => {
         if (day.level < 0) return;
         const rect = (e.target as HTMLElement).getBoundingClientRect();
-        const text =
-            day.count === 0
-                ? `No contributions on ${formatDate(day.date)}`
-                : `${day.count} contribution${day.count !== 1 ? "s" : ""} on ${formatDate(day.date)}`;
+        const text = t.onDay(day.count, formatDate(day.date));
         setTooltip({ text, x: rect.left + rect.width / 2, y: rect.top - 8 });
     };
 
@@ -157,7 +153,7 @@ const GitHubCalendar = ({ username }: { username: string }) => {
                         rel="noopener noreferrer"
                         className="link text-sm"
                     >
-                        View @{username} on GitHub →
+                        {t.viewOnGitHub(username)}
                     </a>
                 </div>
             </div>
@@ -178,8 +174,8 @@ const GitHubCalendar = ({ username }: { username: string }) => {
                         </svg>
                         <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
                             {totalContributions > 0
-                                ? `${totalContributions} contributions in the last year`
-                                : "GitHub Contribution Activity"}
+                                ? t.total(totalContributions)
+                                : t.title}
                         </span>
                     </div>
                     <a
@@ -211,7 +207,7 @@ const GitHubCalendar = ({ username }: { username: string }) => {
                     <div className="flex gap-1">
                         {/* Day labels */}
                         <div className="flex flex-col gap-[3px] pt-6 pr-1">
-                            {DAY_LABELS.map((label, i) => (
+                            {t.days.map((label, i) => (
                                 <div key={i} className="flex min-h-0 flex-1 items-center text-xs leading-none text-neutral-500 dark:text-neutral-400">
                                     {label}
                                 </div>
@@ -258,14 +254,14 @@ const GitHubCalendar = ({ username }: { username: string }) => {
                 {/* Footer */}
                 <div className="flex items-center justify-between mt-4">
                     <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-neutral-500 dark:text-neutral-400 mr-1">Less</span>
+                        <span className="text-xs text-neutral-500 dark:text-neutral-400 mr-1">{t.less}</span>
                         {colors.map((color, i) => (
                             <div key={i} className="w-[10px] h-[10px] rounded-[2px]" style={{ backgroundColor: color }} />
                         ))}
-                        <span className="text-xs text-neutral-500 dark:text-neutral-400 ml-1">More</span>
+                        <span className="text-xs text-neutral-500 dark:text-neutral-400 ml-1">{t.more}</span>
                     </div>
                     <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                        {activeDays} active days
+                        {t.activeDays(activeDays)}
                     </span>
                 </div>
             </div>

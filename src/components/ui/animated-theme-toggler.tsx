@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { Moon, Sun } from "lucide-react"
 import { flushSync } from "react-dom"
 
+import { useLanguage } from "@/hooks/useLanguage"
 import { cn } from "@/lib/utils"
 
 export type TransitionVariant =
@@ -260,6 +261,8 @@ export const AnimatedThemeToggler = ({
     }
   }, [shape, fromCenter, duration, isDark, isControlled, onThemeChange])
 
+  const { t } = useLanguage()
+
   return (
     <button
       type="button"
@@ -269,7 +272,7 @@ export const AnimatedThemeToggler = ({
       {...props}
     >
       {isDark ? <Sun /> : <Moon />}
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{t.toggleTheme}</span>
     </button>
   )
 }

@@ -2,20 +2,22 @@ import GitHubCalendar from "@/components/GitHubCalendar";
 import ProjectCard from "@/components/ProjectCard";
 import { projectGroups } from "@/data/projects";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const imageSizes = "(min-width: 64rem) 381px, (min-width: 40rem) 50vw, calc(100vw - 3rem)";
 
 const Projects = () => {
-  usePageTitle("Projects");
+  const { t } = useLanguage();
+  usePageTitle(t.menu.projects);
 
   return (
   <div className="shell pt-12 pb-20 md:pt-20 md:pb-28">
-    <h1 className="page-title">Projects</h1>
-    <p className="copy mt-4 max-w-2xl">Mostly internal systems: payments, HR, lending, and operations tools.</p>
+    <h1 className="page-title">{t.menu.projects}</h1>
+    <p className="copy mt-4 max-w-2xl">{t.projectsIntro}</p>
 
     {projectGroups.map(({ category, items }) => (
       <section key={category} className="mt-20 md:mt-24">
-        <h2 className="outline-title">{category}</h2>
+        <h2 className="outline-title">{t.categories[category]}</h2>
         <ul className="mt-6 grid gap-x-7 gap-y-12 sm:grid-cols-2 md:mt-8 lg:grid-cols-3">
           {items.map((project) => (
             <li key={project.id} className="reveal">
