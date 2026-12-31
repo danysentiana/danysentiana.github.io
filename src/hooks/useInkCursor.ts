@@ -1,5 +1,4 @@
 import { RefObject, useEffect } from "react";
-import gsap from "gsap";
 
 const TAIL_LENGTH = 60;
 const LERP = 0.35;
@@ -20,13 +19,17 @@ export function useInkCursor(canvasRef: RefObject<HTMLCanvasElement | null>) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let rafId: number;
-    let mouse = { x: 0, y: 0 };
-    let curr = { x: 0, y: 0 };
+    // 0 while asleep: the loop stops once the cursor is idle and wakes on input.
+    let rafId = 0;
+    const wake = () => {
+      if (!rafId) rafId = requestAnimationFrame(draw);
+    };
+    const mouse = { x: 0, y: 0 };
+    const curr = { x: 0, y: 0 };
     let tail: { x: number; y: number }[] = [];
     let active = false;
     let speed = 0;
-    let prevCurr = { x: 0, y: 0 };
+    const prevCurr = { x: 0, y: 0 };
     let scrollVelX = 0;
     let scrollVelY = 0;
 
@@ -42,13 +45,14 @@ export function useInkCursor(canvasRef: RefObject<HTMLCanvasElement | null>) {
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      wake();
     };
-    resize();
-    window.addEventListener("resize", resize);
 
     const onMouseMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+      const overField = e.target instanceof Element && e.target.closest("input, textarea");
+      canvas.style.opacity = overField ? "0" : "1";
       lastMoveTime = Date.now();
       if (idleProgress > 0 && !transitioningOut) {
         transitioningOut = true;
@@ -62,6 +66,7 @@ export function useInkCursor(canvasRef: RefObject<HTMLCanvasElement | null>) {
         tail = Array.from({ length: TAIL_LENGTH }, () => ({ x: curr.x, y: curr.y }));
         active = true;
       }
+      wake();
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -76,6 +81,7 @@ export function useInkCursor(canvasRef: RefObject<HTMLCanvasElement | null>) {
       if ((e.deltaY < 0 && atTop) || (e.deltaY > 0 && atBottom)) return;
       scrollVelX = e.deltaX;
       scrollVelY = e.deltaY;
+      wake();
     };
 
     const rgb = () =>
@@ -174,7 +180,13 @@ export function useInkCursor(canvasRef: RefObject<HTMLCanvasElement | null>) {
         ctx.fill();
       }
 
-      rafId = requestAnimationFrame(draw);
+      const tailEnd = tail[tail.length - 1];
+      const settled =
+        !active ||
+        (idleProgress === 1 &&
+          !transitioningOut &&
+          Math.hypot(tailEnd.x - curr.x, tailEnd.y - curr.y) < 0.5);
+      rafId = settled ? 0 : requestAnimationFrame(draw);
     };
 
     // Splatter container — lives above canvas
@@ -193,8 +205,8 @@ export function useInkCursor(canvasRef: RefObject<HTMLCanvasElement | null>) {
         transitioningOut = true;
         transitionOutStart = Date.now();
       }
+      wake();
       const count = Math.floor(Math.random() * 5) + 8;
-      const color = rgb();
 
       for (let i = 0; i < count; i++) {
         const dot = document.createElement("div");
@@ -209,31 +221,34 @@ export function useInkCursor(canvasRef: RefObject<HTMLCanvasElement | null>) {
           width: `${size}px`,
           height: `${size}px`,
           borderRadius: "50%",
-          backgroundColor: `rgba(${color}, 0.85)`,
-          transform: "translate(-50%, -50%)",
+          backgroundColor: "var(--brand)",
           pointerEvents: "none",
         });
 
         splatterContainer.appendChild(dot);
 
-        gsap.to(dot, {
-          x: Math.cos(angle) * dist,
-          y: Math.sin(angle) * dist,
-          opacity: 0,
-          scale: Math.random() * 0.4 + 0.1,
-          duration: 0.35 + Math.random() * 0.25,
-          ease: "power2.out",
-          onComplete: () => dot.remove(),
-        });
+        const x = Math.cos(angle) * dist;
+        const y = Math.sin(angle) * dist;
+        const scale = Math.random() * 0.4 + 0.1;
+        dot.animate(
+          [
+            { transform: "translate(-50%, -50%)", opacity: 1 },
+            { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${scale})`, opacity: 0 },
+          ],
+          { duration: 350 + Math.random() * 250, easing: "cubic-bezier(0.25, 1, 0.5, 1)" }
+        ).onfinish = () => dot.remove();
       }
     };
 
+    resize();
+    window.addEventListener("resize", resize);
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("click", onBurst);
     window.addEventListener("wheel", onWheel, { passive: true });
-    rafId = requestAnimationFrame(draw);
+    document.documentElement.classList.add("ink-cursor");
 
     return () => {
+      document.documentElement.classList.remove("ink-cursor");
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
       window.removeEventListener("wheel", onWheel);

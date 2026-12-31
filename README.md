@@ -4,10 +4,11 @@ A modern, responsive portfolio website built with **React**, **TypeScript**, and
 
 ## 🚀 Features
 
-- ✨ Smooth scroll navigation and dark mode toggle
-- 📂 Dynamic project listing with filtering and pagination
+- 🌗 Black and white design with light and dark mode
+- 📂 Project listing with a detail page for each project
 - 🖼️ Custom-built components with clean, responsive design
 - ⚙️ Tech stack icons using `simple-icons`
+- 🍃 Few animations, and support for reduced-motion settings
 - 🔍 SEO-friendly and mobile optimized
 
 ## 🛠️ Built With
@@ -18,4 +19,3 @@ A modern, responsive portfolio website built with **React**, **TypeScript**, and
 - [Vite](https://vitejs.dev/) – lightning-fast dev environment
 - [Simple Icons](https://simpleicons.org/) – for tech logos
 - [Shadcn UI](https://ui.shadcn.com/)
-- [Lenis](https://lenis.darkroom.engineering/)

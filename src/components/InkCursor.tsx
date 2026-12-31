@@ -1,13 +1,9 @@
 import { useRef } from "react";
 import { useInkCursor } from "@/hooks/useInkCursor";
 
-const InkCursor = () => {
+const InkCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useInkCursor(canvasRef);
-
-  if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
-    return null;
-  }
 
   return (
     <canvas
@@ -16,6 +12,12 @@ const InkCursor = () => {
       style={{ zIndex: 9999 }}
     />
   );
+};
+
+/** Mouse users only; touch screens and reduced motion keep the native cursor. */
+const InkCursor = () => {
+  const enabled = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
+  return enabled ? <InkCanvas /> : null;
 };
 
 export default InkCursor;

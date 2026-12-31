@@ -1,58 +1,32 @@
-import { useEffect, useState } from "react";
 import { HashRouter as Router } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
-import ScrollToTop from "@/components/ScrollToTop";
-
 import AppRoutes from "@/routes/AppRoutes";
-import useLenis from "@/hooks/useLenis";
-import Splash from "@/pages/Splash";
+import ScrollManager from "@/components/ScrollManager";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import InkCursor from "@/components/InkCursor";
-import noise from "@/assets/texture/noise.gif";
-import { Toaster } from '@/components/ui/sonner';
+import noise from "@/assets/texture/noise.webp";
 
 function App() {
-  useLenis();
-
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setLoading(false);
-    }, 3000);
-
-    return () => clearTimeout(timeout);
-  }, []);
-
   return (
-    <div className="relative min-h-screen">
+    <>
       <InkCursor />
       {/* Texture */}
       <div
-        className="fixed inset-0 w-screen h-screen pointer-events-none z-[1000]"
-        style={{
-          backgroundImage: `url(${noise})`,
-          backgroundRepeat: "repeat",
-          opacity: 0.04,
-        }}
+        className="fixed inset-0 pointer-events-none z-[1000] opacity-[0.04]"
+        style={{ backgroundImage: `url(${noise})` }}
       />
-
-      <AnimatePresence>
-        <div className="relative z-10">
-          {loading && <Splash key="splash" />}
-        </div>
-      </AnimatePresence>
-
-      {/* Main app */}
-      {!loading && (
-        <main className="relative z-10">
-          <Router>
-            <ScrollToTop />
-            <Toaster richColors position="bottom-right" />
+      <Router>
+        <div className="grid-backdrop pointer-events-none fixed inset-0" aria-hidden="true" />
+        <div className="relative flex min-h-dvh flex-col">
+          <Navbar />
+          <main className="flex-1">
             <AppRoutes />
-          </Router>
-        </main>
-      )}
-    </div>
+          </main>
+          <Footer />
+        </div>
+        <ScrollManager />
+      </Router>
+    </>
   );
 }
 

@@ -1,68 +1,20 @@
-import TechStackIcons from "@/components/TechStackIcons";
-import { motion } from "framer-motion";
+import TechTags from "@/components/TechTags";
+import { techGroups } from "@/data/techIcons";
 
-const headingVariants = {
-    hidden: { opacity: 0, y: 40, filter: "blur(12px)" },
-    visible: {
-        opacity: 1,
-        y: 0,
-        filter: "blur(0px)",
-        transition: { duration: 0.8, ease: "easeOut" },
-    },
-};
+const Stack = () => (
+  <section id="stack" className="shell pb-24 md:pb-32">
+    <h2 className="outline-title">Stack</h2>
+    <dl className="mt-6 space-y-5 text-lg md:mt-8">
+      {techGroups.map(({ label, items }) => (
+        <div key={label} className="reveal grid gap-x-8 gap-y-2 md:grid-cols-[12rem_1fr]">
+          <dt className="label pt-1.5 text-neutral-600 dark:text-neutral-400">{label}</dt>
+          <dd>
+            <TechTags items={items} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+);
 
-const subtitleVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.6, ease: "easeOut", delay: 0.3 },
-    },
-};
-
-const accentVariants = {
-    hidden: { scaleX: 0 },
-    visible: {
-        scaleX: 1,
-        transition: { duration: 0.6, ease: "easeOut", delay: 0.5 },
-    },
-};
-
-const Stack = () => {
-    return (
-        <section
-            id="tech-stack"
-            className="w-full px-6 md:px-14 lg:px-40 xl:px-60 2xl:px-72 py-32 sm:py-36 md:py-40 flex flex-col items-center"
-        >
-            <motion.div 
-                className="text-center max-w-5xl"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-            >
-                <motion.h2 
-                    className="text-4xl md:text-7xl font-bold text-neutral-950 dark:text-neutral-50 font-bebas"
-                    variants={headingVariants}
-                >
-                    Tech Stack
-                </motion.h2>
-
-                <motion.div
-                    className="w-20 h-1 bg-neutral-950 dark:bg-yellow-400 mx-auto mt-4 rounded-full origin-center"
-                    variants={accentVariants}
-                />
-
-                <motion.p 
-                    className="font-roboto mt-4 lg:text-xl text-gray-600 dark:text-gray-300 max-w-3xl md:leading-relaxed md:tracking-wide text-justify"
-                    variants={subtitleVariants}
-                >
-                    I have experience in full-stack development, building scalable and high-performance applications with modern technologies. I work with both front-end and back-end technologies. Below are the technologies I use in my workflow.
-                </motion.p>
-
-                <TechStackIcons />
-            </motion.div>
-        </section>
-    )
-}
-
-export default Stack
+export default Stack;

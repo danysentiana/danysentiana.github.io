@@ -25,7 +25,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       theme={isDark ? "dark" : "light"}
       onThemeChange={setTheme}
       variant="circle"
-      duration={500}
+      duration={350}
       className={cn(buttonVariants({ variant: "outline", size: "icon" }), className)}
     />
   )

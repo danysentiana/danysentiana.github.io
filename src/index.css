@@ -1,8 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource/bebas-neue";
+@import "@fontsource-variable/roboto-condensed";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark, .dark *));
 
 :root {
   --radius: 0.625rem;
@@ -24,19 +25,9 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --grid-line: oklch(0 0 0 / 9%);
+  /* The one accent. Darker on light so small text stays readable. */
+  --brand: #c2410c;
 }
 
 .dark {
@@ -58,22 +49,13 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --grid-line: oklch(1 0 0 / 11%);
+  --brand: #ff5c00;
 }
 
 @theme inline {
+  --font-sans: "Roboto Condensed Variable", "Roboto Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-bebas: "Bebas Neue", "Roboto Condensed Variable", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -96,45 +78,143 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand: var(--brand);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    cursor: none;
   }
-  html,
-  body {
-    @apply bg-background text-foreground;
+  html {
+    @apply bg-neutral-50 text-foreground dark:bg-neutral-950;
   }
 
-  .font-bebas {
-    font-family: 'Bebas Neue', sans-serif;
+  button:not(:disabled) {
+    cursor: pointer;
   }
 
-  .font-roboto {
-    font-family: 'Roboto Condensed', sans-serif;
+  ::selection {
+    background: var(--brand);
+    color: var(--background);
   }
 
-  .font-poppins {
-    font-family: 'Poppins', sans-serif;
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
 ::view-transition-old(root), ::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-5xl px-6 md:px-10;
+  }
+
+  section[id] {
+    scroll-margin-top: 2rem;
+  }
+
+  .page-title {
+    @apply font-bebas text-[clamp(3.5rem,11vw,7rem)] leading-[0.9] text-balance;
+  }
+
+  .outline-title {
+    @apply font-bebas text-[clamp(3.75rem,13vw,8rem)] leading-none text-transparent;
+    -webkit-text-stroke: 1.5px var(--color-neutral-500);
+  }
+
+  .label {
+    @apply font-mono text-xs leading-relaxed tracking-wide uppercase;
+  }
+
+  .copy {
+    @apply text-lg leading-relaxed text-neutral-600 dark:text-neutral-300;
+  }
+
+  .link {
+    @apply underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand;
+  }
+
+  /* Still grid that fades in from the bottom right corner. */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: right bottom;
+    mask-image: radial-gradient(ellipse 75% 95% at 100% 100%, black, transparent);
+  }
+}
+
+/* The ink cursor replaces the native one, except where people type. */
+.ink-cursor,
+.ink-cursor * {
+  cursor: none !important;
+}
+
+.ink-cursor :is(input, textarea) {
+  cursor: text !important;
+}
+
+/* The DS mark draws itself on load and again on hover. */
+.logo :is(circle, path) {
+  stroke-dasharray: 1;
+  animation: logo-draw 600ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 120ms);
+}
+
+@media (hover: hover) {
+  .logo:hover :is(circle, path) {
+    animation-name: logo-redraw;
+  }
+}
+
+@keyframes logo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes logo-redraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* The only scroll effect: a soft fade, run by the browser without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

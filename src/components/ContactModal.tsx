@@ -1,119 +1,95 @@
+import { useForm, ValidationError } from "@formspree/react";
+import { ArrowRight } from "lucide-react";
 import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-  } from "@/components/ui/dialog"
-  import { Button } from "@/components/ui/button"
-  import { Input } from "@/components/ui/input"
-  import { Textarea } from "@/components/ui/textarea"
-  import { useState } from "react"
-  import { toast } from "sonner"
-  import { useForm, ValidationError } from '@formspree/react';
-  import { useEffect } from "react";
-  import { motion, AnimatePresence } from "framer-motion";
-  
-  const formFieldVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.4, ease: "easeOut", delay: 0.15 + i * 0.08 },
-    }),
-  };
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import LocalTime from "@/components/LocalTime";
+import { contact } from "@/data/contact";
 
-  const ContactModal = () => {
-    const [isOpen, setIsOpen] = useState(false)
-    const [state, handleSubmit] = useForm("meqwnkge");
+const primary =
+  "h-12 rounded-full bg-neutral-950 px-8 text-base has-[>svg]:px-8 text-neutral-50 shadow-none hover:bg-neutral-700 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:bg-neutral-300";
 
-    useEffect(() => {
-        if (state.succeeded) {
-            toast.success("Message sent successfully!")
-            setIsOpen(false)
-        }
-    }, [state.succeeded])
+const labelClass =
+  "label text-neutral-600 transition-colors group-focus-within:text-foreground dark:text-neutral-400";
 
-    useEffect(() => {
-        if (state.errors) {
-            toast.error("Please fill out all fields.")
-        }
-    }, [state.errors])
-  
-    return (
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogTrigger asChild>
-            <Button
-                asChild
-                variant="outline"
-                size="xxl"
-                className="font-roboto rounded-full px-8 py-1 md:px-16 md:py-4 bg-neutral-950 text-md md:text-lg text-neutral-50 dark:bg-neutral-50 dark:text-neutral-950 hover:bg-neutral-700 hover:text-neutral-50 dark:hover:bg-neutral-100 cursor-pointer"
-            >
-                <span>Send Message</span>
-            </Button>
-        </DialogTrigger>
-        <AnimatePresence>
-          {isOpen && (
-            <DialogContent className="md:max-w-md md:w-full">
-              <DialogHeader>
-                <DialogTitle>Send me a message</DialogTitle>
-              </DialogHeader>
-      
-              <form className="space-y-4 pt-3" onSubmit={handleSubmit}>
-                <motion.div
-                  custom={0}
-                  variants={formFieldVariants}
-                  initial="hidden"
-                  animate="visible"
-                >
-                  <Input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    required
-                  />
-                  <ValidationError 
-                    field="name"
-                    prefix="Name"
-                    errors={state.errors}
-                  />
-                </motion.div>
+const fieldClass =
+  "block w-full rounded-none border-b border-neutral-500 bg-transparent py-2.5 text-xl outline-none transition-[border-color,box-shadow] placeholder:text-neutral-500 focus:border-brand focus:shadow-[0_1px_0_0_var(--brand)]";
 
-                <motion.div
-                  custom={1}
-                  variants={formFieldVariants}
-                  initial="hidden"
-                  animate="visible"
-                >
-                  <Textarea
-                    name="message"
-                    placeholder="Your Message"
-                    required
-                  />
-                  <ValidationError 
-                    field="message"
-                    prefix="Message"
-                    errors={state.errors}
-                  />
-                </motion.div>
+const ContactForm = () => {
+  const [state, handleSubmit] = useForm("meqwnkge");
 
-                <motion.div
-                  custom={2}
-                  variants={formFieldVariants}
-                  initial="hidden"
-                  animate="visible"
-                  className="flex justify-end items-end pt-4"
-                >
-                  <Button type="submit" className="" disabled={state.submitting}>
-                      {state.submitting ? "Sending..." : "Send"}
-                  </Button>
-                </motion.div>
-              </form>
-            </DialogContent>
+  return (
+    <div className="relative">
+      <DialogTitle className="font-bebas text-6xl leading-[0.9] font-normal sm:text-8xl">
+        {state.succeeded ? "Message sent" : "Let's talk"}
+      </DialogTitle>
+      <p className="label mt-3 text-neutral-600 dark:text-neutral-400">
+        Depok, Indonesia · <LocalTime />
+      </p>
+
+      {state.succeeded ? (
+        <p role="status" className="mt-8 text-xl leading-relaxed">
+          Thanks for writing. I'll reply by email.
+        </p>
+      ) : (
+        <form className="mt-8 sm:mt-10" onSubmit={handleSubmit}>
+          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            <label className="group block">
+              <span className={labelClass}>Name</span>
+              <input type="text" name="name" autoComplete="name" placeholder="Your name" required className={fieldClass} />
+            </label>
+            <label className="group block">
+              <span className={labelClass}>Email</span>
+              <input type="email" name="email" autoComplete="email" placeholder="you@company.com" required className={fieldClass} />
+              <ValidationError field="email" prefix="Email" errors={state.errors} className="mt-2" />
+            </label>
+            <label className="group block sm:col-span-2">
+              <span className={labelClass}>Message</span>
+              <textarea
+                name="message"
+                rows={3}
+                placeholder="What would you like to build or fix?"
+                required
+                className={`${fieldClass} field-sizing-content max-h-60 min-h-28 resize-none leading-relaxed`}
+              />
+            </label>
+          </div>
+
+          {state.errors && (
+            <p role="alert" className="mt-5 font-semibold">
+              Your message wasn't sent. Check the fields and try again, or write to {contact.email}.
+            </p>
           )}
-        </AnimatePresence>
-      </Dialog>
-    )
-  }
-  
-  export default ContactModal
+
+          <div className="mt-8 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-center text-neutral-600 sm:text-left dark:text-neutral-400">I'll reply by email.</p>
+            <Button type="submit" className={`${primary} group`} disabled={state.submitting}>
+              {state.submitting ? "Sending..." : "Send message"}
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+};
+
+const ContactModal = () => (
+  <Dialog>
+    <DialogTrigger asChild>
+      <Button className={primary}>Send Message</Button>
+    </DialogTrigger>
+    <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-neutral-50 p-6 pt-10 shadow-none sm:max-w-2xl sm:p-10 dark:bg-neutral-950">
+      <div className="grid-backdrop pointer-events-none absolute inset-0" aria-hidden="true" />
+      <DialogDescription className="sr-only">Contact form with name, email, and message.</DialogDescription>
+      <ContactForm />
+    </DialogContent>
+  </Dialog>
+);
+
+export default ContactModal;
