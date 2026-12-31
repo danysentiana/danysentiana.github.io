@@ -3,11 +3,13 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import CaseStudy from "@/components/CaseStudy";
 import TechTags from "@/components/TechTags";
 import { detailedProjects, projects } from "@/data/projects";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import NotFound from "@/pages/NotFound";
 
 const ProjectDetail = () => {
   const { id } = useParams();
   const index = detailedProjects.findIndex((p) => p.id === Number(id));
+  usePageTitle(detailedProjects[index]?.title);
 
   if (index === -1) {
     const exists = projects.some((p) => p.id === Number(id));

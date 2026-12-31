@@ -1,8 +1,12 @@
 import GitHubCalendar from "@/components/GitHubCalendar";
 import ProjectCard from "@/components/ProjectCard";
 import { projectGroups } from "@/data/projects";
+import { usePageTitle } from "@/hooks/usePageTitle";
 
-const Projects = () => (
+const Projects = () => {
+  usePageTitle("Projects");
+
+  return (
   <div className="shell pt-12 pb-20 md:pt-20 md:pb-28">
     <h1 className="page-title">Projects</h1>
     <p className="copy mt-4 max-w-2xl">Mostly internal systems: payments, HR, lending, and operations tools.</p>
@@ -24,6 +28,7 @@ const Projects = () => (
       <GitHubCalendar username="danysentiana" />
     </div>
   </div>
-);
+  );
+};
 
 export default Projects;

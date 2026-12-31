@@ -19,6 +19,8 @@ const categories = ["Payments & Finance", "HR", "Operations", "Websites"] as con
 export interface CaseStudy {
   title: string;
   sections: { label: string; text: string }[];
+  /** Steps shown as a row of connected boxes. */
+  flow?: { title: string; note: string }[];
   /** Simplified code, shown side by side. */
   comparison?: { label: string; code: string }[];
 }
@@ -74,6 +76,12 @@ const projects: Project[] = [
               label: "Today",
               text: "It monitors 4 services, and more are being registered.",
             },
+          ],
+          flow: [
+            { title: "Check", note: "The portal checks each service every 60 seconds" },
+            { title: "Alert", note: "The Telegram bot reports a service that goes down" },
+            { title: "Act", note: "Restart it from the chat or the portal" },
+            { title: "Log", note: "The action is saved in the activity log" },
           ],
         },
       ],
@@ -149,7 +157,7 @@ const projects: Project[] = [
             },
             {
               label: "Result",
-              text: "The service has not gone down from running out of memory since.",
+              text: "The service has not gone down from running out of memory since. Pages that used to hang now open in about a second.",
             },
           ],
           comparison: [
@@ -169,7 +177,7 @@ const projects: Project[] = [
     image: marissaImage,
     details: {
       images: [marissaImage],
-      description: "A large-scale Laravel HR Information System covering the employee lifecycle: attendance/clock-in via a mobile API, leave and overtime requests, payroll generation (including BPJS, THR, incentives), KPI scoring, exit clearance/termination processing, and social assistance (bansos) tracking. It serves both an admin/HR web panel (500+ routes) and a companion mobile app authenticated via API tokens. Built as an internal operations tool, not a public product, with heavy Indonesian-language domain terminology (Karyawan, Cuti, Absensi, Jabatan) throughout.",
+      description: "A large-scale Laravel HR Information System covering the employee lifecycle: attendance/clock-in via a mobile API, leave and overtime requests, payroll generation (including BPJS, THR, incentives), KPI scoring, exit clearance/termination processing, and social assistance (bansos) tracking. It serves both an admin/HR web panel (500+ routes) and a companion mobile app authenticated via API tokens. Built as an internal operations tool, not a public product, with heavy Indonesian-language domain terminology (Karyawan, Cuti, Absensi, Jabatan) throughout. I have been working on its rewrite from Laravel to Node.js, with a redesigned interface, a simpler menu, and rebuilt components.",
     },
   },
   {
@@ -284,6 +292,36 @@ const projects: Project[] = [
     details: {
       images: [bukuBantuImage],
       description: "MyKisel Buku Bantu is an internal Node.js/Express admin system for Kisel, a savings and loan cooperative (Koperasi Simpan Pinjam). It replaces manual spreadsheet and email-based loan processing with a structured workflow covering cooperation agreement (PKS) setup, loan creation with auto-calculated installments/interest/fees, batch grouping, two-level Manager/GM approval, fund disbursement, and settlement — plus Excel-exportable reporting. Built as a full CRUD system on top of MySQL with JWT auth and role-based access for admin, manager, and general manager roles.",
+      caseStudies: [
+        {
+          title: "Moving a loan process off spreadsheets",
+          sections: [
+            {
+              label: "Need",
+              text: "The client wanted the whole Buku Bantu loan process digitized, from the first agreement to settlement. It ran on spreadsheets and email.",
+            },
+            {
+              label: "My part",
+              text: "I developed the application. A colleague handled the UI/UX design and the analysis.",
+            },
+            {
+              label: "Approach",
+              text: "Each stage of the process became a step in the system. Installments, interest, and fees are calculated when a loan is created, and every loan passes two approvals before the money goes out.",
+            },
+            {
+              label: "Access",
+              text: "Admins, managers, and general managers each have their own role, so approvals stay with the people responsible for them.",
+            },
+          ],
+          flow: [
+            { title: "Agreement", note: "Set up the cooperation agreement" },
+            { title: "Loan", note: "Installments, interest, and fees calculated" },
+            { title: "Approval", note: "Manager, then general manager" },
+            { title: "Disbursement", note: "Funds are released" },
+            { title: "Settlement", note: "The loan is closed and reported" },
+          ],
+        },
+      ],
     },
   },
   {
@@ -297,6 +335,40 @@ const projects: Project[] = [
     details: {
       images: [terasRimbaImage],
       description: "Teras Rimba supports community-based village forest management in Central Kalimantan, Indonesia. The site presents its programs, 15-year roadmap, publications, and trust center in English and Indonesian, and gives partners a way to request the investor deck or start an inquiry. I took part in client meetings, development, and deployment.",
+      caseStudies: [
+        {
+          title: "A first client, from meeting to launch",
+          sections: [
+            {
+              label: "Need",
+              text: "The client wanted a website led by strong visuals, for readers in Indonesia and abroad.",
+            },
+            {
+              label: "My part",
+              text: "I worked on it with a colleague, from client meetings through development to deployment.",
+            },
+            {
+              label: "Hard part",
+              text: "Requests kept coming as the site took shape. We built each one, showed it to the client, then improved it or took it out until they approved. The map, the Gemini-based translation, and the custom components took the most experimenting.",
+            },
+            {
+              label: "Deployment",
+              text: "It was our first project outside the office, so we also had to choose a VPS and set up the deployment and Cloudflare ourselves. That was new to us, and we learned it as we went.",
+            },
+            {
+              label: "Result",
+              text: "The site is live at terasrimba.com in English and Indonesian.",
+            },
+          ],
+          flow: [
+            { title: "Request", note: "The client asks for a change" },
+            { title: "Build", note: "We make a working version" },
+            { title: "Review", note: "Improve it or take it out" },
+            { title: "Approve", note: "The client signs off" },
+            { title: "Deploy", note: "To a VPS, behind Cloudflare" },
+          ],
+        },
+      ],
     },
   },
 ];

@@ -1,8 +1,9 @@
+import { ArrowRight } from "lucide-react";
 import type { CaseStudy as CaseStudyData } from "@/data/projects";
 
 const labelClass = "label text-neutral-600 dark:text-neutral-400";
 
-const CaseStudy = ({ title, sections, comparison }: CaseStudyData) => (
+const CaseStudy = ({ title, sections, flow, comparison }: CaseStudyData) => (
   <section className="mt-20">
     <p className={labelClass}>Case study</p>
     <h2 className="mt-2 max-w-3xl font-bebas text-5xl leading-[0.95] text-balance md:text-6xl">{title}</h2>
@@ -15,6 +16,23 @@ const CaseStudy = ({ title, sections, comparison }: CaseStudyData) => (
         </div>
       ))}
     </dl>
+
+    {flow && (
+      <ol className="mt-2 grid gap-7 md:auto-cols-fr md:grid-flow-col md:gap-6">
+        {flow.map(({ title, note }, i) => (
+          <li key={title} className="relative rounded-lg border bg-neutral-100 p-4 dark:bg-neutral-900">
+            <h3 className="text-lg font-semibold">{title}</h3>
+            <p className="mt-1 leading-snug text-neutral-600 dark:text-neutral-400">{note}</p>
+            {i < flow.length - 1 && (
+              <ArrowRight
+                className="absolute -bottom-6 left-4 size-5 rotate-90 text-brand md:top-1/2 md:-right-[22px] md:bottom-auto md:left-auto md:-translate-y-1/2 md:rotate-0"
+                aria-hidden="true"
+              />
+            )}
+          </li>
+        ))}
+      </ol>
+    )}
 
     {comparison && (
       <figure className="mt-2">

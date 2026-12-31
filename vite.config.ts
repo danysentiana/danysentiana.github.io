@@ -21,13 +21,33 @@ const staticRoutes = (): Plugin => {
       if (!fs.existsSync(index)) return
 
       const projects = fs.readFileSync(path.resolve(__dirname, "src/data/projects.ts"), "utf8")
-      const ids = [...projects.matchAll(/^ {4}id: (\d+),$/gm)].map((match) => match[1])
-      const pages = ["404.html", "projects/index.html", ...ids.map((id) => `projects/${id}/index.html`)]
+      const html = fs.readFileSync(index, "utf8")
 
-      for (const page of pages) {
+      const write = (page: string, content: string) => {
         const file = path.join(outDir, page)
         fs.mkdirSync(path.dirname(file), { recursive: true })
-        fs.copyFileSync(index, file)
+        fs.writeFileSync(file, content)
+      }
+
+      // Titles and descriptions for search results and shared links.
+      const withMeta = (route: string, title: string, description: string) => {
+        const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
+        const meta = (page: string, key: string, value: string) =>
+          page.replace(new RegExp(`(${key}" content=")[^"]*`), (_, start) => start + escape(value))
+
+        let page = html.replace(/<title>.*?<\/title>/, () => `<title>${escape(title)} | Dany Sentiana</title>`)
+        page = meta(page, 'name="description', description)
+        page = meta(page, 'property="og:title', `${title} | Dany Sentiana`)
+        page = meta(page, 'property="og:description', description)
+        return meta(page, 'property="og:url', `https://danysentiana.github.io/${route}/`)
+      }
+
+      write("404.html", html)
+      write("projects/index.html", withMeta("projects", "Projects", "Payment, HR, lending, and operations systems, with case studies."))
+
+      const entries = projects.matchAll(/^ {4}id: (\d+),\n {4}title: "(.*)",\n {4}category: .*\n {4}description: "(.*)",$/gm)
+      for (const [, id, title, description] of entries) {
+        write(`projects/${id}/index.html`, withMeta(`projects/${id}`, title, description))
       }
     },
   }

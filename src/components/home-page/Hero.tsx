@@ -11,23 +11,21 @@ const Hero = () => (
     </h1>
 
     <div className="label mt-6 md:mt-8 md:text-sm">
-      <p>Full-stack developer · Back end</p>
+      <p>Full-stack developer, back end focus</p>
       <p className="text-neutral-600 dark:text-neutral-400">
         Depok, Indonesia
       </p>
     </div>
 
-    <div className="mt-10 max-w-2xl space-y-4 text-lg leading-[1.75] text-pretty md:text-xl md:leading-[1.75]">
-      <p>
-        I build and maintain web applications for payments, HR, and operations, mostly with{" "}
-        <TechChip name="Node.js" /> <TechChip name="Express.js" /> and <TechChip name="MySQL" />. I work at Kisel
-        Group and freelance on projects like{" "}
-        <Link to="/projects/15" className="link">Teras Rimba</Link>.
-      </p>
-      <p className="text-neutral-600 dark:text-neutral-400">
-        2+ years, 30+ software projects, with a focus on data integrity and production reliability.
-      </p>
-    </div>
+    <p className="mt-9 max-w-2xl text-2xl leading-snug font-medium text-balance md:text-3xl md:leading-snug">
+      I build and fix the back end of payment, HR, and operations systems.
+    </p>
+
+    <p className="mt-5 max-w-2xl text-lg leading-[1.75] text-pretty text-neutral-600 md:text-xl md:leading-[1.75] dark:text-neutral-300">
+      2+ years and 30+ software projects, mostly with <TechChip name="Node.js" /> <TechChip name="Express.js" /> and{" "}
+      <TechChip name="MySQL" />. I work at Kisel Group and freelance on projects like{" "}
+      <Link to="/projects/15" className="link text-foreground">Teras Rimba</Link>.
+    </p>
 
     <ul className="label mt-10 flex flex-wrap gap-x-7 gap-y-3 md:text-sm">
       <li>
