@@ -2,8 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/webp" href="./ds-logo-bw.webp" />
+    <link rel="icon" type="image/webp" href="/ds-logo-bw.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Send old "/#/projects" links to "/projects".
+      if (location.hash.startsWith("#/")) history.replaceState(null, "", location.hash.slice(1));
+    </script>
     <script>
       // Apply the saved theme before first paint to avoid a light/dark flash.
       (function () {
@@ -24,13 +28,10 @@
     <meta property="og:url" content="https://danysentiana.github.io/" />
     <meta property="og:image" content="https://danysentiana.github.io/ds-logo-black.webp" />
     <meta property="og:type" content="website" />
-    <script type="module" crossorigin src="/assets/index-CLChKxLP.js"></script>
+    <script type="module" crossorigin src="/assets/index-BBX5v9et.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-Cwp_sXzS.css">
   </head>
   <body class="bg-neutral-50 dark:bg-neutral-950">
-    <script>
-      sessionStorage.redirect = window.location.pathname + window.location.search + window.location.hash;
-    </script>    
     <div id="root"></div>
   </body>
 </html>
