@@ -149,7 +149,7 @@ const projects: Project[] = [
             },
             {
               label: "Cause",
-              text: "Several pages loaded their data without a limit. A single request could pull hundreds of thousands of rows into memory, sometimes 1 to 2 million, and a few people opening those pages at once would multiply that.",
+              text: "Several pages loaded their data without a limit, using queries that also joined other tables. A single request could pull hundreds of thousands of rows into memory, sometimes 1 to 2 million, and a few people opening those pages at once would multiply that.",
             },
             {
               label: "Fix",
@@ -157,12 +157,12 @@ const projects: Project[] = [
             },
             {
               label: "Result",
-              text: "The service has not gone down from running out of memory since. Pages that used to hang now open in about a second.",
+              text: "The service has not gone down from running out of memory since. Pages that used to hang now open in about a second. One list, for example, loads 10 of its 25,000+ rows at a time.",
             },
           ],
           comparison: [
-            { label: "Before", code: "SELECT * FROM table_a;\n-- up to 2 million rows per request" },
-            { label: "After", code: "SELECT * FROM table_a\nORDER BY id LIMIT ? OFFSET ?;\n-- one page per request" },
+            { label: "Before", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id;\n-- up to 2 million rows per request" },
+            { label: "After", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id\nORDER BY a.id LIMIT ? OFFSET ?;\n-- one page per request" },
           ],
         },
       ],
