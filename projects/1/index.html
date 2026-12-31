@@ -19,6 +19,19 @@
         document.documentElement.classList.add(dark ? "dark" : "light");
       })();
     </script>
+    <script>
+      // Apply the saved language. A link ending in ?lang=id or ?lang=en opens in that language.
+      (function () {
+        var url = new URL(location.href);
+        var lang = url.searchParams.get("lang");
+        if (lang === "id" || lang === "en") {
+          localStorage.setItem("language", lang);
+          url.searchParams.delete("lang");
+          history.replaceState(null, "", url);
+        }
+        document.documentElement.lang = localStorage.getItem("language") === "id" ? "id" : "en";
+      })();
+    </script>
     <title>IT Monitoring Portal | Dany Sentiana</title>
 
     <meta name="description" content="Internal IT ops dashboard that monitors service uptime and lets admins start/stop/restart services remotely — from the web UI or a Telegram bot." />
@@ -32,8 +45,8 @@
     <meta property="og:image" content="https://danysentiana.github.io/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
-    <script type="module" crossorigin src="/assets/index-Df79nDW7.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Df07Acqx.css">
+    <script type="module" crossorigin src="/assets/index-CuQObupt.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DyIM58oz.css">
   </head>
   <body class="bg-neutral-50 dark:bg-neutral-950">
     <div id="root"></div>
