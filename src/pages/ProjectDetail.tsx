@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import CaseStudy from "@/components/CaseStudy";
 import TechTags from "@/components/TechTags";
 import { detailedProjects, projects } from "@/data/projects";
+import { projectSrcSet } from "@/lib/projectImage";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import NotFound from "@/pages/NotFound";
 
@@ -35,6 +36,8 @@ const ProjectDetail = () => {
         {details.images.map((image, i) => (
           <img
             key={image}
+            sizes="(min-width: 96rem) 1200px, (min-width: 72rem) 1072px, calc(100vw - 3rem)"
+            srcSet={projectSrcSet(image)}
             src={image}
             alt={`${title} screenshot ${i + 1}`}
             width={1413}

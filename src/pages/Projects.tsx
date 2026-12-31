@@ -3,6 +3,8 @@ import ProjectCard from "@/components/ProjectCard";
 import { projectGroups } from "@/data/projects";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
+const imageSizes = "(min-width: 64rem) 381px, (min-width: 40rem) 50vw, calc(100vw - 3rem)";
+
 const Projects = () => {
   usePageTitle("Projects");
 
@@ -17,7 +19,7 @@ const Projects = () => {
         <ul className="mt-6 grid gap-x-7 gap-y-12 sm:grid-cols-2 md:mt-8 lg:grid-cols-3">
           {items.map((project) => (
             <li key={project.id} className="reveal">
-              <ProjectCard {...project} />
+              <ProjectCard {...project} imageSizes={imageSizes} />
             </li>
           ))}
         </ul>

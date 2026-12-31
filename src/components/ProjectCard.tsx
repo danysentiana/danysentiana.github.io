@@ -1,8 +1,14 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { hasDetailPage, type Project } from "@/data/projects";
+import { projectSrcSet } from "@/lib/projectImage";
 
-const ProjectCard = (project: Project) => {
+type ProjectCardProps = Project & {
+  /** Width of the image in the layout, for the img `sizes` attribute. */
+  imageSizes: string;
+};
+
+const ProjectCard = ({ imageSizes, ...project }: ProjectCardProps) => {
   const { id, title, description, image, link, details } = project;
   const detailPage = hasDetailPage(project);
   const external = !detailPage && link;
@@ -10,11 +16,13 @@ const ProjectCard = (project: Project) => {
   const content = (
     <>
       <img
+        loading="lazy"
+        sizes={imageSizes}
+        srcSet={projectSrcSet(image)}
         src={image}
         alt=""
         width={1413}
         height={764}
-        loading="lazy"
         decoding="async"
         className="aspect-[1413/764] w-full rounded-lg border object-cover"
       />
