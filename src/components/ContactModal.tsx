@@ -8,7 +8,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import LocalTime from "@/components/LocalTime";
 import { contact } from "@/data/contact";
 
 const primary =
@@ -29,7 +28,7 @@ const ContactForm = () => {
         {state.succeeded ? "Message sent" : "Let's talk"}
       </DialogTitle>
       <p className="label mt-3 text-neutral-600 dark:text-neutral-400">
-        Depok, Indonesia · <LocalTime />
+        Depok, Indonesia
       </p>
 
       {state.succeeded ? (

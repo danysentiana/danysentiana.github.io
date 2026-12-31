@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowDownToLine } from "lucide-react";
-import LocalTime from "@/components/LocalTime";
 import TechChip from "@/components/TechChip";
 import { contact } from "@/data/contact";
 
@@ -14,7 +13,7 @@ const Hero = () => (
     <div className="label mt-6 md:mt-8 md:text-sm">
       <p>Full-stack developer · Back end</p>
       <p className="text-neutral-600 dark:text-neutral-400">
-        Depok, Indonesia · <LocalTime />
+        Depok, Indonesia
       </p>
     </div>
 
