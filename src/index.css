@@ -205,7 +205,121 @@
   }
 }
 
-/* The only scroll effect: a soft fade, run by the browser without JavaScript. */
+/* The cat on the GitHub link: asleep until the link is hovered or focused. */
+.cat {
+  animation: cat-land 450ms cubic-bezier(0.3, 0, 0.4, 1) 700ms both;
+  transform-origin: bottom;
+}
+
+.cat .head {
+  transform: translateY(2.5px);
+  transition: transform 200ms cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.cat .awake {
+  opacity: 0;
+}
+
+.cat .tail {
+  transform-origin: 33px 21.5px;
+}
+
+.group:is(:hover, :focus-visible) .cat {
+  .head {
+    transform: translateY(-2px);
+  }
+
+  .asleep {
+    opacity: 0;
+  }
+
+  .awake {
+    opacity: 1;
+  }
+
+  .tail {
+    animation: cat-tail 700ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes cat-land {
+  0% {
+    opacity: 0;
+    transform: translateY(-70%);
+  }
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  75% {
+    transform: scale(1.1, 0.8);
+  }
+}
+
+@keyframes cat-tail {
+  from {
+    transform: rotate(12deg);
+  }
+  to {
+    transform: rotate(-35deg);
+  }
+}
+
+/* The cat behind the contact button: climbs up as the button scrolls in, rises and blinks on hover. */
+.peeking-cat .head {
+  transition: transform 300ms cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.peeking-cat .eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.group:is(:hover, :has(:focus-visible)) .peeking-cat {
+  .head {
+    transform: translateY(-9px);
+  }
+
+  .eyes {
+    animation: blink 220ms ease-in-out 450ms 2;
+  }
+}
+
+@keyframes blink {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .peeking-cat {
+      animation: cat-climb linear both;
+      animation-timeline: view();
+      animation-range: entry 100px entry 220px;
+    }
+
+    .peeking-paws {
+      animation: cat-grab linear both;
+      animation-timeline: view();
+      animation-range: entry 70px entry 110px;
+    }
+  }
+}
+
+@keyframes cat-climb {
+  from {
+    transform: translateY(30px);
+  }
+}
+
+@keyframes cat-grab {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Content fades in softly, run by the browser without JavaScript. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal {
@@ -248,6 +362,7 @@
   ::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

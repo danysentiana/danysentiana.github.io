@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowDownToLine } from "lucide-react";
+import NappingCat from "@/components/NappingCat";
 import TechChip from "@/components/TechChip";
 import { contact } from "@/data/contact";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -48,7 +49,12 @@ const Hero = () => {
           </a>
         </li>
         <li><a href={`mailto:${contact.email}`} className="link">Email</a></li>
-        <li><a href={contact.github} target="_blank" rel="noopener noreferrer" className="link">GitHub</a></li>
+        <li>
+          <a href={contact.github} target="_blank" rel="noopener noreferrer" className="link group relative inline-block">
+            GitHub
+            <NappingCat className="absolute -right-1.5 bottom-full -mb-0.5 w-8" />
+          </a>
+        </li>
         <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="link">LinkedIn</a></li>
       </ul>
     </section>
