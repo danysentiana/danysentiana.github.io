@@ -1,5 +1,6 @@
 import GitHubCalendar from "@/components/GitHubCalendar";
 import LyingDog from "@/components/LyingDog";
+import PetFriends from "@/components/PetFriends";
 import ProjectCard from "@/components/ProjectCard";
 import { projectGroups } from "@/data/projects";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -34,7 +35,8 @@ const Projects = () => {
       </section>
     ))}
 
-    <div className="mt-24">
+    <div className="relative mt-24">
+      <PetFriends className="absolute right-8 bottom-full" />
       <GitHubCalendar username="danysentiana" />
     </div>
   </div>
