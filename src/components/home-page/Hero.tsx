@@ -4,7 +4,7 @@ import NappingCat from "@/components/NappingCat";
 import TechChip from "@/components/TechChip";
 import { contact } from "@/data/contact";
 import { useLanguage } from "@/hooks/useLanguage";
-import { catOnHover } from "@/lib/catSound";
+import { voiceOnHover } from "@/lib/sound";
 
 const Hero = () => {
   const { language, t } = useLanguage();
@@ -55,7 +55,7 @@ const Hero = () => {
             href={contact.github}
             target="_blank"
             rel="noopener noreferrer"
-            onPointerEnter={catOnHover("trill")}
+            onPointerEnter={voiceOnHover("trill")}
             className="link group relative inline-block"
           >
             GitHub

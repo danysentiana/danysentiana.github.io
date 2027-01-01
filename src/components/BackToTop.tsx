@@ -1,16 +1,21 @@
 import { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import DogRocket from "@/components/DogRocket";
 import { useLanguage } from "@/hooks/useLanguage";
+import { playWhoosh } from "@/lib/sound";
 
 /** Smaller movements are ignored so the button doesn't flicker. */
 const MIN_MOVE = 6;
 /** Near the page end the footer has its own link. */
-const FOOTER_ZONE = 160;
+const FOOTER_ZONE = 200;
+
+const fade = "transition-[opacity,translate,visibility] duration-200 ease-out";
+const hidden = "invisible translate-y-2 opacity-0";
 
 /** Appears when scrolling up, once the page is more than a screen down. */
 const BackToTop = () => {
   const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
+  const [launching, setLaunching] = useState(false);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -34,17 +39,30 @@ const BackToTop = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const launch = () => {
+    window.scrollTo({ top: 0 });
+    if (launching) return;
+    setLaunching(true);
+    void playWhoosh();
+  };
+
   return (
-    <button
-      type="button"
-      aria-label={t.backToTop}
-      onClick={() => window.scrollTo({ top: 0 })}
-      className={`fixed right-5 bottom-5 z-40 grid size-11 place-items-center rounded-lg border bg-neutral-100 transition-[opacity,translate,visibility,color] duration-200 ease-out hover:text-brand active:text-brand md:right-8 md:bottom-8 dark:bg-neutral-900 ${
-        visible ? "" : "invisible translate-y-2 opacity-0"
-      }`}
-    >
-      <ArrowUp className="size-5" aria-hidden="true" />
-    </button>
+    <div className="launchpad pointer-events-none fixed right-5 bottom-5 z-40 size-11 md:right-8 md:bottom-8">
+      <button
+        type="button"
+        aria-label={t.backToTop}
+        title={t.backToTop}
+        onClick={launch}
+        className={`pointer-events-auto size-full rounded-lg border bg-neutral-100 dark:bg-neutral-900 ${fade} ${visible ? "" : hidden}`}
+      />
+      {/* Beside the button, not inside: the button fades near the top while the rocket is still flying. */}
+      <span
+        onAnimationEnd={(event) => event.animationName === "rocket-launch" && setLaunching(false)}
+        className={`rocket absolute inset-0 grid place-items-center ${fade} ${launching ? "launching" : visible ? "" : hidden}`}
+      >
+        <DogRocket />
+      </span>
+    </div>
   );
 };
 

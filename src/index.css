@@ -322,6 +322,127 @@
   }
 }
 
+/* The cookie in the footer: rolls a little on hover, drops crumbs when bitten. */
+.cookie .whole {
+  transform-origin: 32px 32px;
+  transition: rotate 400ms cubic-bezier(0.3, 1.6, 0.6, 1);
+  animation: cookie-baked 400ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+.cookie:hover .whole {
+  rotate: 18deg;
+}
+
+.cookie:active .whole {
+  scale: 0.94;
+}
+
+.cookie .crumb {
+  animation: crumb-fall 600ms cubic-bezier(0.3, 0, 0.8, 0.6) both;
+}
+
+@keyframes cookie-baked {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes crumb-fall {
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+/* The rocket on the back-to-top button: the engine starts on hover, a click sends it off the screen. */
+.rocket .flame {
+  opacity: 0;
+  transform-origin: 16px 38px;
+}
+
+.launchpad:is(:hover, :has(:focus-visible)) .rocket svg {
+  animation: rocket-rumble 160ms linear infinite;
+}
+
+.launchpad:is(:hover, :has(:focus-visible)) .flame,
+.rocket.launching .flame {
+  opacity: 1;
+  animation: rocket-flame 140ms ease-in-out infinite alternate;
+}
+
+.rocket.launching {
+  animation: rocket-launch 1000ms cubic-bezier(0.6, 0, 0.9, 0.6) both;
+}
+
+@keyframes rocket-rumble {
+  0%,
+  100% {
+    transform: translate(-0.5px, -4px);
+  }
+  50% {
+    transform: translate(0.5px, -5px);
+  }
+}
+
+@keyframes rocket-flame {
+  from {
+    transform: scale(0.85, 0.6);
+  }
+}
+
+@keyframes rocket-launch {
+  12% {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(-110vh);
+  }
+}
+
+/* The dog on the projects title: wags a few times on load; on hover it lifts its head and pants. */
+.lying-dog .wag {
+  transform-origin: 10px 29px;
+  animation: dog-wag 320ms ease-in-out 600ms 4;
+}
+
+.lying-dog .head {
+  transform: translateY(4px);
+  transition: transform 200ms cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.lying-dog .tongue {
+  opacity: 0;
+  transform-origin: 53px 21px;
+}
+
+.lying-dog:hover {
+  .wag {
+    animation: dog-wag 240ms ease-in-out infinite;
+  }
+
+  .head {
+    transform: translateY(-3px);
+  }
+
+  .tongue {
+    opacity: 1;
+    animation: dog-pant 220ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes dog-wag {
+  50% {
+    transform: rotate(-35deg);
+  }
+}
+
+@keyframes dog-pant {
+  from {
+    transform: scaleY(0.7);
+  }
+}
+
 /* Content fades in softly, run by the browser without JavaScript. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

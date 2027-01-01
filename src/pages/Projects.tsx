@@ -1,4 +1,5 @@
 import GitHubCalendar from "@/components/GitHubCalendar";
+import LyingDog from "@/components/LyingDog";
 import ProjectCard from "@/components/ProjectCard";
 import { projectGroups } from "@/data/projects";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -12,7 +13,12 @@ const Projects = () => {
 
   return (
   <div className="shell pt-12 pb-20 md:pt-20 md:pb-28">
-    <h1 className="page-title">{t.menu.projects}</h1>
+    <h1 className="page-title">
+      <span className="relative inline-block">
+        {t.menu.projects}
+        <LyingDog className="absolute right-0 bottom-[calc(100%-0.055em)] w-[max(0.45em,2.25rem)]" />
+      </span>
+    </h1>
     <p className="copy mt-4 max-w-2xl">{t.projectsIntro}</p>
 
     {projectGroups.map(({ category, items }) => (

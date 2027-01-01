@@ -2,7 +2,7 @@ import ContactModal from "@/components/ContactModal";
 import PeekingCat from "@/components/PeekingCat";
 import { contact } from "@/data/contact";
 import { useLanguage } from "@/hooks/useLanguage";
-import { catOnHover } from "@/lib/catSound";
+import { voiceOnHover } from "@/lib/sound";
 
 const Contact = () => {
   const { t } = useLanguage();
@@ -17,7 +17,7 @@ const Contact = () => {
         <a href={`mailto:${contact.email}`} className="link">{contact.email}</a>
         <a href={contact.phoneHref} className="link">{contact.phone}</a>
       </p>
-      <div onPointerEnter={catOnHover("meow")} className="group relative isolate mt-12 w-fit">
+      <div onPointerEnter={voiceOnHover("meow")} className="group relative isolate mt-12 w-fit">
         <PeekingCat />
         <ContactModal />
       </div>
