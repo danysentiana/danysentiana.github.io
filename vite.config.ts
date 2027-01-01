@@ -4,9 +4,12 @@ import react from '@vitejs/plugin-react'
 import path from "path"
 import fs from "fs"
 
+const SITE_URL = "https://danysentiana.github.io/"
+
 /**
  * GitHub Pages has no server-side routing, so every page needs its own copy of
  * index.html. 404.html lets the app show its own "not found" page.
+ * Also writes sitemap.xml, the list of pages for search engines.
  */
 const staticRoutes = (): Plugin => {
   let outDir = ""
@@ -30,7 +33,7 @@ const staticRoutes = (): Plugin => {
       }
 
       // Titles and descriptions for search results and shared links.
-      const withMeta = (route: string, title: string, description: string) => {
+      const withMeta = (url: string, title: string, description: string) => {
         const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
         const meta = (page: string, key: string, value: string) =>
           page.replace(new RegExp(`(${key}" content=")[^"]*`), (_, start) => start + escape(value))
@@ -39,16 +42,30 @@ const staticRoutes = (): Plugin => {
         page = meta(page, 'name="description', description)
         page = meta(page, 'property="og:title', `${title} | Dany Sentiana`)
         page = meta(page, 'property="og:description', description)
-        return meta(page, 'property="og:url', `https://danysentiana.github.io/${route}/`)
+        page = meta(page, 'property="og:url', url)
+        return page.replace(/(rel="canonical" href=")[^"]*/, (_, start) => start + url)
       }
 
       write("404.html", html)
-      write("projects/index.html", withMeta("projects", "Projects", "Payment, HR, lending, and operations systems, with case studies."))
+      const projectsUrl = `${SITE_URL}projects/`
+      const pages = [SITE_URL, projectsUrl]
+      write("projects/index.html", withMeta(projectsUrl, "Projects", "Payment, HR, lending, and operations systems, with case studies."))
 
       const entries = projects.matchAll(/^ {4}id: (\d+),\n {4}title: "(.*)",\n {4}category: .*\n {4}description: "(.*)",$/gm)
       for (const [, id, title, description] of entries) {
-        write(`projects/${id}/index.html`, withMeta(`projects/${id}`, title, description))
+        // Same rule as hasDetailPage: the other projects redirect to the projects page.
+        const details = projects.split(`\n    id: ${id},\n`)[1].split("\n    details: {")[1].split("\n    },")[0]
+        const hasPage = /^ {6}(description|caseStudies):/m.test(details)
+        const url = hasPage ? `${projectsUrl}${id}/` : projectsUrl
+        if (hasPage) pages.push(url)
+        write(`projects/${id}/index.html`, withMeta(url, title, description))
       }
+
+      const urls = pages.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")
+      write(
+        "sitemap.xml",
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      )
     },
   }
 }
