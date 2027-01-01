@@ -6,6 +6,7 @@ const en = {
   mainMenu: "Main",
   menu: { projects: "Projects", experience: "Experience", contact: "Contact" },
   backToTop: "Back to top",
+  catSound: "Cat sounds",
   close: "Close",
   newTab: "(opens in a new tab)",
 
@@ -89,6 +90,7 @@ const id: UiText = {
   mainMenu: "Utama",
   menu: { projects: "Proyek", experience: "Pengalaman", contact: "Kontak" },
   backToTop: "Kembali ke atas",
+  catSound: "Suara kucing",
   close: "Tutup",
   newTab: "(buka di tab baru)",
 

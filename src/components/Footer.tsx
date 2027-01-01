@@ -1,6 +1,8 @@
-import { ArrowUp } from "lucide-react";
+import { useState } from "react";
+import { ArrowUp, Volume2, VolumeX } from "lucide-react";
 import { contact } from "@/data/contact";
 import { useLanguage } from "@/hooks/useLanguage";
+import { isSoundOn, playCat, setSoundOn } from "@/lib/catSound";
 
 const links = [
   { label: "GitHub", url: contact.github },
@@ -10,6 +12,14 @@ const links = [
 
 const Footer = () => {
   const { t } = useLanguage();
+  const [soundOn, setSound] = useState(isSoundOn);
+  const SoundIcon = soundOn ? Volume2 : VolumeX;
+
+  const toggleSound = () => {
+    setSoundOn(!soundOn);
+    setSound(!soundOn);
+    void playCat("meow"); // silent when just switched off
+  };
 
   return (
     <footer className="shell label flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-10 text-neutral-600 dark:text-neutral-400">
@@ -30,6 +40,19 @@ const Footer = () => {
             </a>
           </li>
         ))}
+        {/* The cats answer a mouse only, so touch screens do not need the switch. */}
+        <li className="hidden [@media(pointer:fine)]:block">
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={t.catSound}
+            aria-pressed={soundOn}
+            title={t.catSound}
+            className="-m-2 p-2 transition-colors hover:text-brand"
+          >
+            <SoundIcon className="size-4" aria-hidden="true" />
+          </button>
+        </li>
       </ul>
     </footer>
   );

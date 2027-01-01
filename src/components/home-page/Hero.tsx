@@ -4,6 +4,7 @@ import NappingCat from "@/components/NappingCat";
 import TechChip from "@/components/TechChip";
 import { contact } from "@/data/contact";
 import { useLanguage } from "@/hooks/useLanguage";
+import { catOnHover } from "@/lib/catSound";
 
 const Hero = () => {
   const { language, t } = useLanguage();
@@ -50,7 +51,13 @@ const Hero = () => {
         </li>
         <li><a href={`mailto:${contact.email}`} className="link">Email</a></li>
         <li>
-          <a href={contact.github} target="_blank" rel="noopener noreferrer" className="link group relative inline-block">
+          <a
+            href={contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onPointerEnter={catOnHover("trill")}
+            className="link group relative inline-block"
+          >
             GitHub
             <NappingCat className="absolute -right-1.5 bottom-full -mb-0.5 w-8" />
           </a>
