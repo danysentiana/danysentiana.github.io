@@ -110,9 +110,25 @@
   }
 }
 
-::view-transition-old(root), ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
+/* Theme switch: the new theme opens as a circle from the toggle, over the old one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 400ms ease-in-out both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at var(--theme-x) var(--theme-y));
+  }
+  /* 142% reaches the far corner from any point on the screen. */
+  to {
+    clip-path: circle(142% at var(--theme-x) var(--theme-y));
+  }
 }
 
 @layer components {

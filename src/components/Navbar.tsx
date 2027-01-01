@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import Logo from "@/components/Logo";
-import { ThemeToggle } from "@/components/ui/ToggleButton";
+import ThemeToggle from "@/components/ThemeToggle";
 import { useLanguage } from "@/hooks/useLanguage";
 
 const menuItems = [
@@ -44,7 +44,7 @@ const Navbar = () => {
         >
           {t.switchLanguage.label}
         </button>
-        <ThemeToggle className="-mr-3 size-11 max-[359px]:-mr-2.5 max-[359px]:w-9 border-0 bg-transparent shadow-none dark:bg-transparent" />
+        <ThemeToggle className="-mr-3 size-11 max-[359px]:-mr-2.5 max-[359px]:w-9" />
       </nav>
     </header>
   );
