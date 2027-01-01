@@ -28,6 +28,8 @@
   --backdrop-dot: oklch(0 0 0 / 38%);
   /* The one accent. Darker on light so small text stays readable. */
   --brand: #c2410c;
+  /* The cats stay bright in both themes; they hold no text. */
+  --cat: #ff5c00;
 }
 
 .dark {
@@ -79,6 +81,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
+  --color-cat: var(--cat);
 }
 
 @layer base {

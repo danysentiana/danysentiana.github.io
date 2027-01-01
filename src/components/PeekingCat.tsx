@@ -2,7 +2,7 @@
 const PeekingCat = () => (
   <>
     <svg
-      className="peeking-cat pointer-events-none absolute right-9 bottom-full -z-10 -mb-5 w-12 overflow-visible text-brand"
+      className="peeking-cat pointer-events-none absolute right-9 bottom-full -z-10 -mb-5 w-12 overflow-visible text-cat"
       viewBox="0 0 48 44"
       aria-hidden="true"
     >
@@ -14,7 +14,7 @@ const PeekingCat = () => (
           strokeWidth="2"
           strokeLinejoin="round"
         />
-        <g className="fill-neutral-50 dark:fill-neutral-950">
+        <g className="fill-neutral-950">
           <g className="eyes">
             <circle cx="15.5" cy="20" r="2.9" />
             <circle cx="32.5" cy="20" r="2.9" />
@@ -24,8 +24,8 @@ const PeekingCat = () => (
       </g>
     </svg>
     <span className="peeking-paws pointer-events-none absolute -top-1 right-6.5 z-10 flex w-17 justify-between" aria-hidden="true">
-      <span className="h-3 w-2.5 rounded-full bg-brand" />
-      <span className="h-3 w-2.5 rounded-full bg-brand" />
+      <span className="h-3 w-2.5 rounded-full bg-cat" />
+      <span className="h-3 w-2.5 rounded-full bg-cat" />
     </span>
   </>
 );
