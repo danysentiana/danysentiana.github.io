@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUp, Volume2, VolumeX } from "lucide-react";
-import Cookie from "@/components/Cookie";
+import Logo from "@/components/Logo";
 import { contact } from "@/data/contact";
 import { useLanguage } from "@/hooks/useLanguage";
 import { isSoundOn, playVoice, setSoundOn } from "@/lib/sound";
@@ -23,10 +24,12 @@ const Footer = () => {
   };
 
   return (
-    <footer className="shell label flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-10 text-neutral-600 dark:text-neutral-400">
-      <p className="mr-auto">© {new Date().getFullYear()} Dany Sentiana</p>
-      <div className="order-2 w-full lg:order-none lg:mr-auto lg:w-auto">
-        <Cookie />
+    <footer className="shell label flex flex-wrap items-center justify-between gap-x-3 gap-y-3 py-10 sm:gap-x-8 text-neutral-600 dark:text-neutral-400">
+      <div className="mr-auto flex items-center gap-2.5 sm:gap-3">
+        <Link to="/" aria-label={`Dany Sentiana, ${t.home}`} className="-m-1.5 p-1.5 text-foreground">
+          <Logo className="size-8" drawWhenSeen />
+        </Link>
+        <p>© {new Date().getFullYear()} Dany Sentiana</p>
       </div>
       <button
         type="button"

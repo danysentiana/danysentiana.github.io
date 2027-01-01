@@ -7,11 +7,6 @@ const en = {
   menu: { projects: "Projects", experience: "Experience", contact: "Contact" },
   backToTop: "Back to top",
   sound: "Sound",
-  cookie: {
-    eat: "Eat the cookie",
-    note: "No cookies here, except",
-    gone: "Gone. Baking a new one",
-  },
   close: "Close",
   newTab: "(opens in a new tab)",
 
@@ -96,11 +91,6 @@ const id: UiText = {
   menu: { projects: "Proyek", experience: "Pengalaman", contact: "Kontak" },
   backToTop: "Kembali ke atas",
   sound: "Suara",
-  cookie: {
-    eat: "Makan kuenya",
-    note: "Tanpa cookie di sini, kecuali",
-    gone: "Habis. Memanggang yang baru",
-  },
   close: "Tutup",
   newTab: "(buka di tab baru)",
 

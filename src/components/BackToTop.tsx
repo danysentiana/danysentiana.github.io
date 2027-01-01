@@ -6,7 +6,7 @@ import { playWhoosh } from "@/lib/sound";
 /** Smaller movements are ignored so the button doesn't flicker. */
 const MIN_MOVE = 6;
 /** Near the page end the footer has its own link. */
-const FOOTER_ZONE = 200;
+const FOOTER_ZONE = 160;
 
 const fade = "transition-[opacity,translate,visibility] duration-200 ease-out";
 const hidden = "invisible translate-y-2 opacity-0";

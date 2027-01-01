@@ -117,35 +117,6 @@ export const playVoice = async (name: VoiceName) => {
   await play((audio, start) => scheduleVoice(audio, name, start, 0.94 + Math.random() * 0.12));
 };
 
-/** A bite: a handful of very short cracks, the first one the loudest. */
-export const scheduleCrunch = (context: BaseAudioContext, start: number) => {
-  const length = 0.22;
-  const buffer = context.createBuffer(1, Math.ceil(length * context.sampleRate), context.sampleRate);
-  const samples = buffer.getChannelData(0);
-  for (let crack = 0; crack < 9; crack++) {
-    const from = Math.floor((crack ? Math.random() * 0.17 : 0) * context.sampleRate);
-    const level = crack ? 0.2 + Math.random() * 0.4 : 1;
-    const fade = (0.003 + Math.random() * 0.006) * context.sampleRate;
-    for (let i = from; i < samples.length; i++) {
-      samples[i] += (Math.random() * 2 - 1) * level * Math.exp((from - i) / fade);
-    }
-  }
-
-  const source = context.createBufferSource();
-  const filter = context.createBiquadFilter();
-  const volume = context.createGain();
-  source.buffer = buffer;
-  filter.type = "bandpass";
-  filter.frequency.value = 1900;
-  filter.Q.value = 0.6;
-  volume.gain.value = VOLUME;
-  source.connect(filter).connect(volume).connect(context.destination);
-  source.start(start);
-  return source;
-};
-
-export const playCrunch = () => play(scheduleCrunch);
-
 /** A rocket leaving: soft noise that gets brighter as it climbs, then fades away. */
 export const scheduleWhoosh = (context: BaseAudioContext, start: number) => {
   const length = 1;

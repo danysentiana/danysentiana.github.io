@@ -190,6 +190,10 @@
   animation-delay: calc(var(--i) * 120ms);
 }
 
+.logo.waiting :is(circle, path) {
+  animation-play-state: paused;
+}
+
 @media (hover: hover) {
   .logo:hover :is(circle, path) {
     animation-name: logo-redraw;
@@ -319,39 +323,6 @@
 @keyframes cat-grab {
   from {
     transform: scaleY(0);
-  }
-}
-
-/* The cookie in the footer: rolls a little on hover, drops crumbs when bitten. */
-.cookie .whole {
-  transform-origin: 32px 32px;
-  transition: rotate 400ms cubic-bezier(0.3, 1.6, 0.6, 1);
-  animation: cookie-baked 400ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
-}
-
-.cookie:hover .whole {
-  rotate: 18deg;
-}
-
-.cookie:active .whole {
-  scale: 0.94;
-}
-
-.cookie .crumb {
-  animation: crumb-fall 600ms cubic-bezier(0.3, 0, 0.8, 0.6) both;
-}
-
-@keyframes cookie-baked {
-  from {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-}
-
-@keyframes crumb-fall {
-  to {
-    opacity: 0;
-    transform: translate(var(--x), var(--y));
   }
 }
 
