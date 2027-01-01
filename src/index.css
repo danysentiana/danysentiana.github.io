@@ -25,7 +25,7 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --grid-line: oklch(0 0 0 / 9%);
+  --backdrop-dot: oklch(0 0 0 / 38%);
   /* The one accent. Darker on light so small text stays readable. */
   --brand: #c2410c;
 }
@@ -49,7 +49,7 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --grid-line: oklch(1 0 0 / 11%);
+  --backdrop-dot: oklch(1 0 0 / 45%);
   --brand: #ff5c00;
 }
 
@@ -145,12 +145,10 @@
     @apply underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand;
   }
 
-  /* Still grid that fades in from the bottom right corner. */
-  .grid-backdrop {
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 40px 40px;
+  /* Still dots that fade in from the bottom right corner. */
+  .dot-backdrop {
+    background-image: radial-gradient(circle, var(--backdrop-dot) 1px, transparent 1.5px);
+    background-size: 24px 24px;
     background-position: right bottom;
     mask-image: radial-gradient(ellipse 75% 95% at 100% 100%, black, transparent);
   }

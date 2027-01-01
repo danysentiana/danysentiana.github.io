@@ -18,7 +18,7 @@ function App() {
       />
       <div className="reading-progress pointer-events-none fixed inset-x-0 top-0 z-40 h-0.5 bg-brand" aria-hidden="true" />
       <Router>
-        <div className="grid-backdrop pointer-events-none fixed inset-0" aria-hidden="true" />
+        <div className="dot-backdrop pointer-events-none fixed inset-0" aria-hidden="true" />
         <div className="relative flex min-h-dvh flex-col">
           <Navbar />
           <main className="flex-1">

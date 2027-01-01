@@ -89,7 +89,7 @@ const ContactModal = () => {
         <Button className={primary}>{t.form.open}</Button>
       </DialogTrigger>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-neutral-50 p-6 pt-10 shadow-none sm:max-w-2xl sm:p-10 dark:bg-neutral-950">
-        <div className="grid-backdrop pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="dot-backdrop pointer-events-none absolute inset-0" aria-hidden="true" />
         <DialogDescription className="sr-only">{t.form.description}</DialogDescription>
         <ContactForm />
       </DialogContent>
