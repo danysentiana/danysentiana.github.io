@@ -38,8 +38,8 @@ const ProjectCard = ({ imageSizes, ...project }: ProjectCardProps) => {
     </>
   );
 
-  if (detailPage) return <Link to={`/projects/${id}`} className="group block">{content}</Link>;
-  if (external) return <a href={link} target="_blank" rel="noopener noreferrer" className="group block">{content}</a>;
+  if (detailPage) return <Link to={`/projects/${id}`} className="group block" data-cursor-label={t.view}>{content}</Link>;
+  if (external) return <a href={link} target="_blank" rel="noopener noreferrer" className="group block" data-cursor-label={t.open}>{content}</a>;
   return <div>{content}</div>;
 };
 

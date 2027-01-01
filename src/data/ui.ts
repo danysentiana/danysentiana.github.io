@@ -37,6 +37,8 @@ const en = {
   nextProject: "Next project",
   visitSite: "Visit live site",
   screenshot: (title: string, number: number) => `${title} screenshot ${number}`,
+  view: "View",
+  open: "Open",
   caseStudy: "Case study",
   simplifiedCode: "Simplified example, not the production code.",
 
@@ -118,6 +120,8 @@ const id: UiText = {
   nextProject: "Proyek berikutnya",
   visitSite: "Kunjungi situs",
   screenshot: (title, number) => `Tangkapan layar ${title} ${number}`,
+  view: "Lihat",
+  open: "Buka",
   caseStudy: "Studi kasus",
   simplifiedCode: "Contoh yang disederhanakan, bukan kode produksi.",
 
