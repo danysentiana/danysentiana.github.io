@@ -76,7 +76,7 @@ const projects: Project[] = [
             },
             {
               label: "Access",
-              text: "The portal can restart live services, so it is only reachable internally. It takes both VPN access, set up by the infrastructure team, and a login.",
+              text: "The portal can restart live services, so it is only reachable internally. It takes both VPN access, set up by the infrastructure team, and a login. Only a few people I have given access can send commands to the bot. Everyone else just sees the notifications.",
             },
             {
               label: "Today",
@@ -155,7 +155,7 @@ const projects: Project[] = [
             },
             {
               label: "Cause",
-              text: "Several pages loaded their data without a limit, using queries that also joined other tables. A single request could pull hundreds of thousands of rows into memory, sometimes 1 to 2 million, and a few people opening those pages at once would multiply that.",
+              text: "Several pages loaded their data without a limit, using queries that also joined quite a few other tables. A single request could pull hundreds of thousands of rows into memory, sometimes 1 to 2 million, and a few people opening those pages at once would multiply that.",
             },
             {
               label: "Fix",
@@ -163,12 +163,12 @@ const projects: Project[] = [
             },
             {
               label: "Result",
-              text: "The service has not gone down from running out of memory since. Pages that used to hang now open in about a second. One list, for example, loads 10 of its 25,000+ rows at a time.",
+              text: "The service has not gone down from running out of memory since. Pages that used to hang now open in about a second. One list, for example, joins several tables and loads 10 of its 25,000+ rows at a time.",
             },
           ],
           comparison: [
-            { label: "Before", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id;\n-- up to 2 million rows per request" },
-            { label: "After", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id\nORDER BY a.id LIMIT ? OFFSET ?;\n-- one page per request" },
+            { label: "Before", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id\nJOIN table_c c ON c.a_id = a.id;\n-- ...and more tables\n-- up to 2 million rows per request" },
+            { label: "After", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id\nJOIN table_c c ON c.a_id = a.id\n-- ...and more tables\nORDER BY a.id LIMIT ? OFFSET ?;\n-- one page per request" },
           ],
         },
       ],
@@ -179,7 +179,7 @@ const projects: Project[] = [
     title: "Marissa",
     category: "HR",
     description: "Full-featured HRIS for an Indonesian company: attendance, leave, payroll, KPI, and approval workflows for HR and employees.",
-    techStack: ["Node.js", "Express", "Laravel", "Bootstrap", "MySQL"],
+    techStack: ["Node.js", "Express", "Laravel", "MySQL"],
     image: marissaImage,
     details: {
       images: [marissaImage, marissaDashboard, marissaAttendance],
@@ -203,7 +203,7 @@ const projects: Project[] = [
             },
             {
               label: "What changes",
-              text: "Many menus and components get a simpler flow, and the interface has been redesigned.",
+              text: "Many menus and components get a simpler flow, and the interface has been redesigned with custom CSS instead of a UI framework, plus a few JavaScript libraries for widgets.",
             },
             {
               label: "Today",
@@ -336,7 +336,7 @@ const projects: Project[] = [
             },
             {
               label: "My part",
-              text: "I developed the application. A colleague handled the UI/UX design and the analysis.",
+              text: "I was the only developer. A colleague handled the UI/UX design and the analysis.",
             },
             {
               label: "Approach",

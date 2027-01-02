@@ -22,7 +22,7 @@ const indonesian: Record<number, ProjectText> = {
           { label: "Kebutuhan", text: "Tim IT butuh satu tempat untuk melihat service mana yang berjalan dan mana yang mati." },
           { label: "Peran saya", text: "Saya mengembangkan portal web dan bot Telegram-nya." },
           { label: "Kenapa Telegram", text: "Notifikasi langsung masuk ke chat tim, tanpa menunggu ada yang membuka dashboard. Bot yang sama bisa menampilkan daftar service terdaftar, lalu menjalankan atau me-restart-nya, jadi penanganan tidak harus lewat portal web." },
-          { label: "Akses", text: "Portal ini bisa me-restart service yang sedang dipakai, jadi hanya bisa dibuka dari jaringan internal. Pengguna harus punya akses VPN, yang disiapkan tim infrastruktur, dan login." },
+          { label: "Akses", text: "Portal ini bisa me-restart service yang sedang dipakai, jadi hanya bisa dibuka dari jaringan internal. Pengguna harus punya akses VPN, yang disiapkan tim infrastruktur, dan login. Hanya beberapa orang yang saya beri akses yang bisa mengirim perintah ke bot. Yang lain hanya melihat notifikasinya." },
           { label: "Saat ini", text: "Portal ini memantau 4 service, dan service lain sedang didaftarkan." },
         ],
         flow: [
@@ -56,13 +56,13 @@ const indonesian: Record<number, ProjectText> = {
         title: "Halaman yang membuat service mati",
         sections: [
           { label: "Masalah", text: "Service sering kehabisan memori lalu mati. Beberapa halaman sangat lama dibuka, bahkan untuk satu pengguna." },
-          { label: "Penyebab", text: "Beberapa halaman memuat data tanpa batas, dengan query yang juga melakukan join ke tabel lain. Satu request bisa menarik ratusan ribu baris ke memori, kadang 1 sampai 2 juta, dan jumlahnya berlipat kalau beberapa orang membuka halaman itu bersamaan." },
+          { label: "Penyebab", text: "Beberapa halaman memuat data tanpa batas, dengan query yang juga melakukan join ke cukup banyak tabel lain. Satu request bisa menarik ratusan ribu baris ke memori, kadang 1 sampai 2 juta, dan jumlahnya berlipat kalau beberapa orang membuka halaman itu bersamaan." },
           { label: "Solusi", text: "Saya menambahkan pagination, jadi setiap request hanya memuat satu halaman data. Sebagai pengaman, saya juga mengatur PM2 supaya me-restart service saat pemakaian memorinya mendekati batas." },
-          { label: "Hasil", text: "Sejak itu service tidak pernah mati lagi karena kehabisan memori. Halaman yang dulu macet sekarang terbuka dalam sekitar satu detik. Salah satu daftar, misalnya, memuat 10 dari 25.000+ baris setiap kali dibuka." },
+          { label: "Hasil", text: "Sejak itu service tidak pernah mati lagi karena kehabisan memori. Halaman yang dulu macet sekarang terbuka dalam sekitar satu detik. Salah satu daftar, misalnya, melakukan join ke beberapa tabel dan memuat 10 dari 25.000+ baris setiap kali dibuka." },
         ],
         comparison: [
-          { label: "Sebelum", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id;\n-- sampai 2 juta baris per request" },
-          { label: "Sesudah", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id\nORDER BY a.id LIMIT ? OFFSET ?;\n-- satu halaman per request" },
+          { label: "Sebelum", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id\nJOIN table_c c ON c.a_id = a.id;\n-- ...dan tabel lainnya\n-- sampai 2 juta baris per request" },
+          { label: "Sesudah", code: "SELECT * FROM table_a a\nJOIN table_b b ON b.a_id = a.id\nJOIN table_c c ON c.a_id = a.id\n-- ...dan tabel lainnya\nORDER BY a.id LIMIT ? OFFSET ?;\n-- satu halaman per request" },
         ],
       },
     ],
@@ -81,7 +81,7 @@ const indonesian: Record<number, ProjectText> = {
         sections: [
           { label: "Tujuan", text: "Memindahkan sistem ke Node.js dan Express, sekaligus membuatnya lebih mudah dipakai oleh setiap peran, dari karyawan sampai HR." },
           { label: "Peran saya", text: "Saya mengerjakan rewrite-nya: memindahkan file dari project lama, mengembangkan ulang fiturnya, dan melakukan testing. Saya memanfaatkan AI untuk membantu menulis ulang kodenya." },
-          { label: "Yang berubah", text: "Alur banyak menu dan komponen dibuat lebih sederhana, dan tampilannya didesain ulang." },
+          { label: "Yang berubah", text: "Alur banyak menu dan komponen dibuat lebih sederhana, dan tampilannya didesain ulang dengan CSS buatan sendiri tanpa framework UI, ditambah beberapa library JavaScript untuk widget." },
           { label: "Saat ini", text: "Versi barunya masih dikembangkan dan hampir selesai." },
         ],
       },
@@ -113,7 +113,7 @@ const indonesian: Record<number, ProjectText> = {
         title: "Memindahkan proses pinjaman dari spreadsheet",
         sections: [
           { label: "Kebutuhan", text: "Klien ingin seluruh proses pinjaman Buku Bantu didigitalkan, dari perjanjian awal sampai pelunasan. Sebelumnya proses ini berjalan lewat spreadsheet dan email." },
-          { label: "Peran saya", text: "Saya mengembangkan aplikasinya. Seorang rekan menangani desain UI/UX dan analisis." },
+          { label: "Peran saya", text: "Saya satu-satunya developer. Seorang rekan menangani desain UI/UX dan analisis." },
           { label: "Pendekatan", text: "Setiap tahap proses menjadi satu langkah di sistem. Angsuran, bunga, dan biaya dihitung saat pinjaman dibuat, dan setiap pinjaman melewati dua persetujuan sebelum dana keluar." },
           { label: "Akses", text: "Admin, manager, dan general manager punya peran masing-masing, jadi persetujuan tetap di tangan orang yang bertanggung jawab." },
         ],
