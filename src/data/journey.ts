@@ -12,9 +12,9 @@ const en: JourneyItem[] = [
         role: "Full-stack Web Developer",
         date: "Jul 2024 – Present",
         points: [
-            "Define requirements with clients, analysts, technical leads, and UI/UX designers. Implement changes live during client meetings to get immediate feedback.",
             "Fixed application logic and SQL queries in the BayarAja payment platform, eliminating a recurring month-end issue that generated hundreds of duplicate records.",
             "Stopped out-of-memory crashes in BayarAja by paginating queries over millions of records. Pages that used to hang now open in about one second.",
+            "Join client meetings alongside analysts and implement changes live to get immediate feedback.",
             "Manage releases and monitor Node.js applications on self-hosted servers with PM2.",
         ],
     },
@@ -57,9 +57,9 @@ const id: JourneyItem[] = [
         role: "Full-stack Web Developer",
         date: "Jul 2024 – Sekarang",
         points: [
-            "Menentukan kebutuhan bersama klien, analis, technical lead, dan desainer UI/UX. Menerapkan perubahan langsung saat meeting dengan klien supaya cepat mendapat masukan.",
             "Memperbaiki logika aplikasi dan query SQL di platform pembayaran BayarAja, sehingga masalah akhir bulan yang menghasilkan ratusan data ganda tidak terjadi lagi.",
             "Menghentikan crash karena kehabisan memori di BayarAja dengan menambahkan pagination pada query berisi jutaan baris. Halaman yang dulu macet sekarang terbuka dalam sekitar satu detik.",
+            "Ikut meeting klien mendampingi analis dan menerapkan perubahan langsung supaya cepat mendapat masukan.",
             "Mengelola rilis dan memantau aplikasi Node.js di server yang dikelola sendiri dengan PM2.",
         ],
     },

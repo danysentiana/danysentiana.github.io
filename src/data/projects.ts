@@ -412,7 +412,7 @@ const projects: Project[] = [
   },
 ];
 
-const featuredIds = [3, 15, 1, 14];
+const featuredIds = [3, 15, 1, 4];
 
 const featuredProjects = featuredIds.flatMap((id) => projects.filter((project) => project.id === id));
 

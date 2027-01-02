@@ -33,13 +33,13 @@ const Hero = () => {
           <>
             Pengalaman 2+ tahun dan 30+ proyek software, termasuk sistem keuangan, HR, dan operasional, sebagian besar
             dengan <TechChip name="Node.js" /> <TechChip name="Express.js" /> dan <TechChip name="MySQL" />. Saya bekerja di
-            Kisel Group, mengerjakan proyek freelance seperti {terasRimba}, dan ikut bertemu klien bersama analis.
+            Kisel Group, mengerjakan proyek freelance seperti {terasRimba}, dan ikut meeting klien mendampingi analis.
           </>
         ) : (
           <>
             2+ years and 30+ software projects, including finance, HR, and operations systems, mostly with{" "}
             <TechChip name="Node.js" /> <TechChip name="Express.js" /> and <TechChip name="MySQL" />. I work at Kisel Group,
-            freelance on projects like {terasRimba}, and meet clients alongside an analyst.
+            freelance on projects like {terasRimba}, and join client meetings alongside an analyst.
           </>
         )}
       </p>

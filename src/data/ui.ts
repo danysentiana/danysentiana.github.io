@@ -12,7 +12,7 @@ const en = {
 
   hero: {
     role: "Full-stack developer",
-    headline: "I build web systems end to end, from client meetings to deployment.",
+    headline: "I build web systems end to end, from interface to deployment.",
     downloadCv: "Download CV",
   },
   selectedWork: "Selected work",
@@ -97,7 +97,7 @@ const id: UiText = {
 
   hero: {
     role: "Full-stack developer",
-    headline: "Saya membangun sistem web secara menyeluruh, dari pertemuan dengan klien sampai deployment.",
+    headline: "Saya membangun sistem web secara menyeluruh, dari tampilan sampai deployment.",
     downloadCv: "Unduh CV",
   },
   selectedWork: "Proyek pilihan",
