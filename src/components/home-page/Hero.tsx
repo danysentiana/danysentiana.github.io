@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowDownToLine } from "lucide-react";
+import NappingBirds from "@/components/NappingBirds";
 import NappingCat from "@/components/NappingCat";
 import TechChip from "@/components/TechChip";
 import { contact } from "@/data/contact";
@@ -12,10 +13,16 @@ const Hero = () => {
 
   return (
     <section className="shell pt-10 pb-24 md:pt-14 md:pb-32">
-      <h1 className="font-bebas -ml-[0.03em] text-[clamp(4.75rem,24vw,12rem)] leading-[0.82]">
-        Dany <br />
-        Sentiana
-      </h1>
+      <div className="relative font-bebas text-[clamp(4.75rem,24vw,12rem)] leading-[0.82]">
+        <h1 className="-ml-[0.03em]">
+          Dany <br />
+          Sentiana
+        </h1>
+        {/* On the flat left corner of the last N (centered, they would read as "Ñ"), in the empty space beside the short first line. */}
+        <span className="absolute top-[0.835em] left-[2.2em] -translate-x-1/2 -translate-y-full">
+          <NappingBirds />
+        </span>
+      </div>
 
       <div className="label mt-6 md:mt-8 md:text-sm">
         <p>{t.hero.role}</p>

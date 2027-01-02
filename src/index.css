@@ -333,91 +333,147 @@
   }
 }
 
-/* The rocket on the back-to-top button: the engine starts on hover, a click sends it off the screen. */
-.rocket .flame {
-  opacity: 0;
-  transform-origin: 16px 38px;
-}
+/* The cockatiels on the projects title; BirdFlock.tsx moves them. Without it only the first one shows. */
+.bird {
+  position: absolute;
+  bottom: calc(100% - 0.055em);
+  left: 80%;
+  width: max(0.24em, 1.4rem);
+  margin-left: calc(max(0.24em, 1.4rem) / -2);
 
-.launchpad:is(:hover, :has(:focus-visible)) .rocket svg {
-  animation: rocket-rumble 160ms linear infinite;
-}
-
-.launchpad:is(:hover, :has(:focus-visible)) .flame,
-.rocket.launching .flame {
-  opacity: 1;
-  animation: rocket-flame 140ms ease-in-out infinite alternate;
-}
-
-.rocket.launching {
-  animation: rocket-launch 1000ms cubic-bezier(0.6, 0, 0.9, 0.6) both;
-}
-
-@keyframes rocket-rumble {
-  0%,
-  100% {
-    transform: translate(-0.5px, -4px);
+  &:not(:first-child) {
+    opacity: 0;
   }
-  50% {
-    transform: translate(0.5px, -5px);
+
+  svg {
+    transform: scaleX(var(--face, 1));
+  }
+
+  .wing {
+    transform-origin: 18.5px 20px;
+  }
+
+  &.flying .wing {
+    animation: bird-flap 110ms ease-in-out infinite alternate;
   }
 }
 
-@keyframes rocket-flame {
+@keyframes bird-flap {
   from {
-    transform: scale(0.85, 0.6);
-  }
-}
-
-@keyframes rocket-launch {
-  12% {
-    transform: translateY(5px);
+    transform: rotate(75deg);
   }
   to {
-    transform: translateY(-110vh);
+    transform: rotate(-25deg);
   }
 }
 
-/* The dog on the projects title: wags a few times on load; on hover it lifts its head and pants. */
-.lying-dog .wag {
-  transform-origin: 10px 29px;
-  animation: dog-wag 320ms ease-in-out 600ms 4;
+@media (prefers-reduced-motion: no-preference) {
+  .bird {
+    opacity: 0;
+  }
 }
 
-.lying-dog .head {
-  transform: translateY(4px);
-  transition: transform 200ms cubic-bezier(0.3, 1.6, 0.6, 1);
-}
-
-.lying-dog .tongue {
+/* The eyes of a cockatiel are open, except while it naps. */
+.eye-shut {
   opacity: 0;
-  transform-origin: 53px 21px;
 }
 
-.lying-dog:hover {
-  .wag {
-    animation: dog-wag 240ms ease-in-out infinite;
+/* Cockatiels asleep, two on the name and one beside the cat: they breathe slowly, and a touch makes them jump. */
+.nap {
+  display: flex;
+  font-size: 1.5rem;
+
+  .sleeper {
+    display: block;
+    width: 1em;
+    transform-origin: 50% 97%;
+    rotate: 7deg;
+    transition: rotate 300ms ease-in-out;
   }
 
-  .head {
-    transform: translateY(-3px);
+  .sleeper + .sleeper {
+    margin-left: -0.14em;
+    rotate: -7deg;
+    scale: -1 1;
+    /* Hops a moment after the first one, and falls asleep later. */
+    --late: 90ms;
+    --doze: 600ms;
   }
 
-  .tongue {
+  svg {
+    transform-origin: bottom;
+    animation: nap-breathe 1900ms ease-in-out infinite alternate;
+  }
+
+  .crest {
+    transform-origin: 16px 11px;
+    transform: rotate(-22deg) scale(0.85);
+    transition: transform 200ms;
+  }
+
+  .wing {
+    transform-origin: 18.5px 20px;
+  }
+
+  .eye-open {
+    opacity: 0;
+  }
+
+  .eye-shut {
     opacity: 1;
-    animation: dog-pant 220ms ease-in-out infinite alternate;
+  }
+
+  .eye-open,
+  .eye-shut {
+    transition: opacity 0ms;
+  }
+
+  .crest,
+  .eye-open,
+  .eye-shut {
+    transition-delay: var(--doze, 0ms);
   }
 }
 
-@keyframes dog-wag {
-  50% {
-    transform: rotate(-35deg);
+.nap.startled,
+.group:hover .nap {
+  .sleeper {
+    rotate: 0deg;
+    animation: nap-hop 420ms ease-out var(--late, 0ms);
+  }
+
+  .crest {
+    transform: rotate(14deg) scale(1.1);
+  }
+
+  .wing {
+    animation: bird-flap 90ms ease-in-out var(--late, 0ms) 6 alternate;
+  }
+
+  .eye-open {
+    opacity: 1;
+  }
+
+  .eye-shut {
+    opacity: 0;
+  }
+
+  .crest,
+  .eye-open,
+  .eye-shut {
+    transition-delay: 0ms;
   }
 }
 
-@keyframes dog-pant {
-  from {
-    transform: scaleY(0.7);
+@keyframes nap-breathe {
+  to {
+    transform: scaleY(1.05);
+  }
+}
+
+@keyframes nap-hop {
+  45% {
+    translate: 0 -0.5em;
   }
 }
 

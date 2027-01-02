@@ -30,13 +30,6 @@ const voices = {
     mouth: [[400, 800, 1050, 850, 450], [2200, 2100, 1700, 1300, 900], [3200, 3200, 3000, 2900, 2800]],
     flutter: 0,
   },
-  /** A short bark. */
-  woof: {
-    length: 0.17,
-    pitch: [260, 430, 380, 210],
-    mouth: [[450, 950, 800, 400], [1000, 1500, 1300, 900], [2600, 2600, 2500, 2400]],
-    flutter: 0,
-  },
 } satisfies Record<string, Voice>;
 
 export type VoiceName = keyof typeof voices;
@@ -109,35 +102,37 @@ const play = async (schedule: (audio: AudioContext, start: number) => AudioSched
   };
 };
 
-export const playVoice = async (name: VoiceName) => {
+/** False when an animal made a sound a moment ago. */
+const isQuiet = () => {
   const now = performance.now();
-  if (now - lastPlayed < COOLDOWN) return;
+  if (now - lastPlayed < COOLDOWN) return false;
   lastPlayed = now;
+  return true;
+};
+
+export const playVoice = async (name: VoiceName) => {
+  if (!isQuiet()) return;
   // A slightly different pitch each time, so it does not sound like a recording.
   await play((audio, start) => scheduleVoice(audio, name, start, 0.94 + Math.random() * 0.12));
 };
 
-/** A rocket leaving: soft noise that gets brighter as it climbs, then fades away. */
-export const scheduleWhoosh = (context: BaseAudioContext, start: number) => {
-  const length = 1;
-  const buffer = context.createBuffer(1, length * context.sampleRate, context.sampleRate);
-  const samples = buffer.getChannelData(0);
-  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-
-  const source = context.createBufferSource();
-  const filter = context.createBiquadFilter();
+/** "Tweet-tweet": two quick whistles, each sliding up and back down. */
+export const scheduleChirp = (context: BaseAudioContext, start: number) => {
+  const length = 0.26;
+  const tone = 0.92 + Math.random() * 0.16;
+  const source = context.createOscillator();
   const volume = context.createGain();
-  source.buffer = buffer;
-  filter.type = "bandpass";
-  filter.Q.value = 0.9;
-  filter.frequency.setValueCurveAtTime(new Float32Array([180, 300, 700, 1300, 1900]), start, length);
-  volume.gain.setValueCurveAtTime(new Float32Array([0, 1, 0.8, 0.35, 0].map((level) => level * VOLUME)), start, length);
-  source.connect(filter).connect(volume).connect(context.destination);
+  source.frequency.setValueCurveAtTime(new Float32Array([2300, 3500, 2900, 2600, 3900, 3000].map((hz) => hz * tone)), start, length);
+  volume.gain.setValueCurveAtTime(new Float32Array([0, 1, 0.5, 0, 0.9, 0.6, 0].map((level) => level * VOLUME * 0.35)), start, length);
+  source.connect(volume).connect(context.destination);
   source.start(start);
+  source.stop(start + length);
   return source;
 };
 
-export const playWhoosh = () => play(scheduleWhoosh);
+export const playChirp = () => {
+  if (isQuiet()) void play(scheduleChirp);
+};
 
 /** Plays a sound when a mouse enters the element. */
 export const voiceOnHover = (name: VoiceName) => (event: PointerEvent<HTMLElement>) => {

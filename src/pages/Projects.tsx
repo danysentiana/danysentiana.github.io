@@ -1,5 +1,5 @@
+import BirdFlock from "@/components/BirdFlock";
 import GitHubCalendar from "@/components/GitHubCalendar";
-import LyingDog from "@/components/LyingDog";
 import PetFriends from "@/components/PetFriends";
 import ProjectCard from "@/components/ProjectCard";
 import { projectGroups } from "@/data/projects";
@@ -17,7 +17,7 @@ const Projects = () => {
     <h1 className="page-title">
       <span className="relative inline-block">
         {t.menu.projects}
-        <LyingDog className="absolute right-0 bottom-[calc(100%-0.055em)] w-[max(0.45em,2.25rem)]" />
+        <BirdFlock />
       </span>
     </h1>
     <p className="copy mt-4 max-w-2xl">{t.projectsIntro}</p>

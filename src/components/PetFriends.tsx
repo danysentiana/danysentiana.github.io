@@ -1,14 +1,14 @@
-import LyingDog from "@/components/LyingDog";
+import Cockatiel from "@/components/Cockatiel";
 import NappingCat from "@/components/NappingCat";
-import { voiceOnHover } from "@/lib/sound";
+import { playChirp } from "@/lib/sound";
 
-/** The dog and the cat, face to face on the top edge of a card. Touching either one wakes the cat. */
+/** A cockatiel asleep against the sleeping cat, on the top edge of a card. Hovering wakes them both; see `.nap` and `.cat` in index.css. */
 const PetFriends = ({ className = "" }: { className?: string }) => (
-  <div className={`group flex items-end gap-1.5 ${className}`} aria-hidden="true">
-    <LyingDog className="block w-14 -scale-x-100" />
-    <span onPointerEnter={voiceOnHover("trill")}>
-      <NappingCat className="block w-11" />
+  <div className={`group flex items-end ${className}`} aria-hidden="true" onPointerEnter={playChirp}>
+    <span className="nap -mr-1.5 -mb-px">
+      <span className="sleeper"><Cockatiel /></span>
     </span>
+    <NappingCat className="block w-11" />
   </div>
 );
 
