@@ -6,6 +6,7 @@ interface ProjectText {
   description?: string;
   /** The longer text on the detail page. */
   details?: string;
+  captions?: string[];
   caseStudies?: CaseStudy[];
 }
 
@@ -68,7 +69,23 @@ const indonesian: Record<number, ProjectText> = {
   },
   4: {
     description: "HRIS lengkap untuk perusahaan Indonesia: absensi, cuti, penggajian, KPI, dan alur persetujuan untuk HR dan karyawan.",
-    details: "Sistem informasi HR berskala besar berbasis Laravel yang mencakup seluruh siklus karyawan: absensi lewat API mobile, pengajuan cuti dan lembur, penggajian (termasuk BPJS, THR, dan insentif), penilaian KPI, proses exit clearance dan pemutusan kerja, serta pencatatan bantuan sosial (bansos). Sistem ini melayani panel web untuk admin/HR (500+ route) dan aplikasi mobile pendamping dengan autentikasi token API. Dibuat sebagai alat operasional internal, bukan produk publik. Saat ini saya mengerjakan rewrite-nya dari Laravel ke Node.js, dengan tampilan baru, menu yang lebih sederhana, dan komponen yang dibangun ulang.",
+    details: "Marissa adalah sistem HR internal yang mencakup seluruh siklus karyawan: absensi, pengajuan cuti dan lembur, penggajian (termasuk BPJS, THR, dan insentif), penilaian KPI, dan exit clearance. Ada panel web untuk HR dan karyawan, serta aplikasi mobile pendamping. Versi awalnya berjalan di Laravel, dan saya sedang menulis ulang sistem ini dengan Node.js dan Express. Tampilan di atas berasal dari versi baru, dengan data yang diburamkan.",
+    captions: [
+      "Tampilan yang didesain ulang",
+      "Dashboard karyawan aktif per regional",
+      "Laporan absensi dengan filter dan ekspor Excel",
+    ],
+    caseStudies: [
+      {
+        title: "Membangun ulang sistem HR dari Laravel ke Node.js",
+        sections: [
+          { label: "Tujuan", text: "Memindahkan sistem ke Node.js dan Express, sekaligus membuatnya lebih mudah dipakai oleh setiap peran, dari karyawan sampai HR." },
+          { label: "Peran saya", text: "Saya mengerjakan rewrite-nya: memindahkan file dari project lama, mengembangkan ulang fiturnya, dan melakukan testing. Saya memanfaatkan AI untuk membantu menulis ulang kodenya." },
+          { label: "Yang berubah", text: "Alur banyak menu dan komponen dibuat lebih sederhana, dan tampilannya didesain ulang." },
+          { label: "Saat ini", text: "Versi barunya masih dikembangkan dan hampir selesai." },
+        ],
+      },
+    ],
   },
   5: {
     description: "Panel helpdesk internal bagi karyawan untuk mencatat, meneruskan, dan memantau tiket bantuan per divisi dan topik.",
@@ -147,6 +164,7 @@ export const localizeProject = (project: Project, language: Language): Project =
     details: {
       ...details,
       description: text.details ?? details.description,
+      captions: text.captions ?? details.captions,
       caseStudies: text.caseStudies ?? details.caseStudies,
     },
   };

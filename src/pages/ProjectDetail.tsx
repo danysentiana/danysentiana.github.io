@@ -1,10 +1,10 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import CaseStudy from "@/components/CaseStudy";
+import ProjectGallery from "@/components/ProjectGallery";
 import TechTags from "@/components/TechTags";
 import { detailedProjects, projects } from "@/data/projects";
 import { localizeProject } from "@/data/projects.id";
-import { projectSrcSet } from "@/lib/projectImage";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import NotFound from "@/pages/NotFound";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -35,20 +35,7 @@ const ProjectDetail = () => {
       <h1 className="page-title mt-6">{title}</h1>
       <p className="label mt-3 text-neutral-600 dark:text-neutral-400">{t.categories[category]}</p>
 
-      <div className="mt-8 space-y-4 md:mt-10">
-        {details.images.map((image, i) => (
-          <img
-            key={image}
-            sizes="(min-width: 96rem) 1200px, (min-width: 72rem) 1072px, calc(100vw - 3rem)"
-            srcSet={projectSrcSet(image)}
-            src={image}
-            alt={t.screenshot(title, i + 1)}
-            width={1413}
-            height={764}
-            className="h-auto w-full rounded-lg border"
-          />
-        ))}
-      </div>
+      <ProjectGallery key={id} title={title} images={details.images} captions={details.captions} />
 
       <div className="mt-10 max-w-2xl space-y-5">
         <p className="text-xl leading-relaxed">{description}</p>

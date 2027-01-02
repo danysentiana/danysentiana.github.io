@@ -1,4 +1,6 @@
 import marissaImage from "@/assets/projects/marissa.webp";
+import marissaDashboard from "@/assets/projects/marissa-dashboard.webp";
+import marissaAttendance from "@/assets/projects/marissa-attendance.webp";
 import bayarajaImage from "@/assets/projects/bayaraja.webp";
 import rakitWeb from "@/assets/projects/rakit-web.webp";
 import coopinImage from "@/assets/projects/coopin.webp";
@@ -35,6 +37,8 @@ export interface Project {
   link?: string;
   details: {
     images: string[];
+    /** One per image, shown under the gallery. */
+    captions?: string[];
     description?: string;
     caseStudies?: CaseStudy[];
   };
@@ -173,11 +177,39 @@ const projects: Project[] = [
     title: "Marissa",
     category: "HR",
     description: "Full-featured HRIS for an Indonesian company: attendance, leave, payroll, KPI, and approval workflows for HR and employees.",
-    techStack: ["Laravel", "Bootstrap", "MySQL"],
+    techStack: ["Node.js", "Express", "Laravel", "Bootstrap", "MySQL"],
     image: marissaImage,
     details: {
-      images: [marissaImage],
-      description: "A large-scale Laravel HR Information System covering the employee lifecycle: attendance/clock-in via a mobile API, leave and overtime requests, payroll generation (including BPJS, THR, incentives), KPI scoring, exit clearance/termination processing, and social assistance (bansos) tracking. It serves both an admin/HR web panel (500+ routes) and a companion mobile app authenticated via API tokens. Built as an internal operations tool, not a public product, with heavy Indonesian-language domain terminology (Karyawan, Cuti, Absensi, Jabatan) throughout. I have been working on its rewrite from Laravel to Node.js, with a redesigned interface, a simpler menu, and rebuilt components.",
+      images: [marissaImage, marissaDashboard, marissaAttendance],
+      captions: [
+        "The redesigned interface",
+        "Dashboard with active employees per region",
+        "Attendance report with filters and Excel export",
+      ],
+      description: "Marissa is an internal HR system that covers the employee lifecycle: attendance, leave and overtime requests, payroll (including BPJS, THR, and incentives), KPI scoring, and exit clearance. It has a web panel for HR and employees, and a companion mobile app. The original runs on Laravel, and I am rewriting it in Node.js and Express. The screens above are from the new version, with the data blurred.",
+      caseStudies: [
+        {
+          title: "Rebuilding an HR system from Laravel to Node.js",
+          sections: [
+            {
+              label: "Goal",
+              text: "Move the system to Node.js and Express, and make it easier to use for every role, from employees to HR.",
+            },
+            {
+              label: "My part",
+              text: "I am doing the rewrite: moving files over from the old project, redeveloping the features, and testing them. I use AI to help rewrite the code.",
+            },
+            {
+              label: "What changes",
+              text: "Many menus and components get a simpler flow, and the interface has been redesigned.",
+            },
+            {
+              label: "Today",
+              text: "The new version is still in development and close to finished.",
+            },
+          ],
+        },
+      ],
     },
   },
   {
