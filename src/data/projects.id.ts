@@ -130,6 +130,11 @@ const indonesian: Record<number, ProjectText> = {
   15: {
     description: "Website dua bahasa untuk program konservasi hutan desa di Kalimantan Tengah, berisi lanskap, publikasi, dan permintaan kerja sama.",
     details: "Teras Rimba mendukung pengelolaan hutan desa berbasis masyarakat di Kalimantan Tengah. Situsnya menampilkan program, roadmap 15 tahun, publikasi, dan trust center dalam bahasa Inggris dan Indonesia. Calon mitra juga bisa meminta investor deck atau mengirim pertanyaan. Saya ikut dalam pertemuan dengan klien, pengembangan, dan deployment.",
+    captions: [
+      "Halaman-halaman utama situs",
+      "Tiga program inti",
+      "Publikasi berisi artikel, laporan, dan galeri",
+    ],
     caseStudies: [
       {
         title: "Klien pertama, dari meeting sampai rilis",

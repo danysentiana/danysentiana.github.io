@@ -25,15 +25,15 @@ const ProjectDetail = () => {
 
   return (
     <article className="shell pt-8 pb-20 md:pt-14 md:pb-28">
-      <Link
-        to="/projects"
-        className="label inline-flex items-center gap-1.5 text-neutral-600 transition-colors hover:text-foreground dark:text-neutral-400"
-      >
-        <ArrowLeft className="size-3.5" aria-hidden="true" /> {t.allProjects}
-      </Link>
+      <p className="label flex flex-wrap items-center gap-x-2.5 gap-y-1 text-neutral-600 dark:text-neutral-400">
+        <Link to="/projects" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
+          <ArrowLeft className="size-3.5" aria-hidden="true" /> {t.allProjects}
+        </Link>
+        <span aria-hidden="true" className="opacity-50">/</span>
+        <span className="text-foreground">{t.categories[category]}</span>
+      </p>
 
       <h1 className="page-title mt-6">{title}</h1>
-      <p className="label mt-3 text-neutral-600 dark:text-neutral-400">{t.categories[category]}</p>
 
       <ProjectGallery key={id} title={title} images={details.images} captions={details.captions} />
 

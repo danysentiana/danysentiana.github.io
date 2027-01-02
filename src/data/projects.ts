@@ -14,6 +14,8 @@ import pmImage from "@/assets/projects/pm.webp";
 import itPortalImage from "@/assets/projects/it-portal.webp";
 import diraImage from "@/assets/projects/dira.webp";
 import terasRimbaImage from "@/assets/projects/teras-rimba.webp";
+import terasRimbaPrograms from "@/assets/projects/teras-rimba-programs.webp";
+import terasRimbaPublications from "@/assets/projects/teras-rimba-publications.webp";
 import bukuBantuImage from "@/assets/projects/buku-bantu.webp";
 
 const categories = ["Payments & Finance", "HR", "Operations", "Websites"] as const;
@@ -365,7 +367,12 @@ const projects: Project[] = [
     image: terasRimbaImage,
     link: "https://terasrimba.com/",
     details: {
-      images: [terasRimbaImage],
+      images: [terasRimbaImage, terasRimbaPrograms, terasRimbaPublications],
+      captions: [
+        "Main pages of the website",
+        "The three core programs",
+        "Publications with articles, reports, and a gallery",
+      ],
       description: "Teras Rimba supports community-based village forest management in Central Kalimantan, Indonesia. The site presents its programs, 15-year roadmap, publications, and trust center in English and Indonesian, and gives partners a way to request the investor deck or start an inquiry. I took part in client meetings, development, and deployment.",
       caseStudies: [
         {

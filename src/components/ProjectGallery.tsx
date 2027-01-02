@@ -46,13 +46,7 @@ const ProjectGallery = ({ title, images, captions }: ProjectGalleryProps) => {
       </div>
 
       {several && (
-        <div className="mt-4 flex flex-col gap-4 md:flex-row-reverse md:items-start md:justify-between md:gap-8">
-          <p className="label flex gap-3 text-neutral-600 dark:text-neutral-400">
-            <span className="shrink-0 text-brand tabular-nums">
-              {active + 1}/{images.length}
-            </span>
-            {captions?.[active]}
-          </p>
+        <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-8">
           <div className="grid shrink-0 auto-cols-fr grid-flow-col gap-2 md:auto-cols-[7.5rem] md:gap-3">
             {images.map((image, i) => (
               <button
@@ -73,6 +67,17 @@ const ProjectGallery = ({ title, images, captions }: ProjectGalleryProps) => {
                   className="aspect-[1413/764] w-full object-cover object-top"
                 />
               </button>
+            ))}
+          </div>
+          {/* Captions share one grid cell, so a longer one never moves the page. */}
+          <div className="label grid text-neutral-600 dark:text-neutral-400">
+            {images.map((image, i) => (
+              <p key={image} className={`col-start-1 row-start-1 flex gap-3 md:justify-self-end ${i === active ? "" : "invisible"}`}>
+                <span className="shrink-0 text-brand tabular-nums">
+                  {i + 1}/{images.length}
+                </span>
+                {captions?.[i]}
+              </p>
             ))}
           </div>
         </div>
