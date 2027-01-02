@@ -11,8 +11,8 @@ const en = {
   newTab: "(opens in a new tab)",
 
   hero: {
-    role: "Full-stack developer, back end focus",
-    headline: "I build and fix the back end of payment, HR, and operations systems.",
+    role: "Full-stack developer",
+    headline: "I build web systems end to end, from client meetings to deployment.",
     downloadCv: "Download CV",
   },
   selectedWork: "Selected work",
@@ -96,8 +96,8 @@ const id: UiText = {
   newTab: "(buka di tab baru)",
 
   hero: {
-    role: "Full-stack developer, fokus back end",
-    headline: "Saya membangun dan memperbaiki back end sistem pembayaran, HR, dan operasional.",
+    role: "Full-stack developer",
+    headline: "Saya membangun sistem web secara menyeluruh, dari pertemuan dengan klien sampai deployment.",
     downloadCv: "Unduh CV",
   },
   selectedWork: "Proyek pilihan",

@@ -31,14 +31,15 @@ const Hero = () => {
       <p className="mt-5 max-w-2xl text-lg leading-[1.75] text-pretty text-neutral-600 md:text-xl md:leading-[1.75] dark:text-neutral-300">
         {language === "id" ? (
           <>
-            Pengalaman 2+ tahun dan 30+ proyek software, sebagian besar dengan <TechChip name="Node.js" />{" "}
-            <TechChip name="Express.js" /> dan <TechChip name="MySQL" />. Saya bekerja di Kisel Group dan mengerjakan
-            proyek freelance seperti {terasRimba}.
+            Pengalaman 2+ tahun dan 30+ proyek software, termasuk sistem keuangan, HR, dan operasional, sebagian besar
+            dengan <TechChip name="Node.js" /> <TechChip name="Express.js" /> dan <TechChip name="MySQL" />. Saya bekerja di
+            Kisel Group, mengerjakan proyek freelance seperti {terasRimba}, dan ikut bertemu klien bersama analis.
           </>
         ) : (
           <>
-            2+ years and 30+ software projects, mostly with <TechChip name="Node.js" /> <TechChip name="Express.js" /> and{" "}
-            <TechChip name="MySQL" />. I work at Kisel Group and freelance on projects like {terasRimba}.
+            2+ years and 30+ software projects, including finance, HR, and operations systems, mostly with{" "}
+            <TechChip name="Node.js" /> <TechChip name="Express.js" /> and <TechChip name="MySQL" />. I work at Kisel Group,
+            freelance on projects like {terasRimba}, and meet clients alongside an analyst.
           </>
         )}
       </p>
