@@ -96,6 +96,13 @@
     cursor: pointer;
   }
 
+  /* No save menu on long press (iOS), and not copied along with selected text. */
+  img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
   ::selection {
     background: var(--brand);
     color: var(--background);
